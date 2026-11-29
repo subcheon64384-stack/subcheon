@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>섭천 (涉川 | subcheon) - 종합 안내</title>
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --card: #ffffff;
+      --ink: #1e1d1b;
+      --muted: #5c5852;
+      --accent: #2c2620;
+      --gold: #9a7432;
+      --gold-bg: #fbf7ef;
+      --border: #e4dfd5;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      font-size: 15px;
+      padding-bottom: 48px;
+    }
+
+    .wrap {
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 16px 14px;
+    }
+
+    /* 상단 헤더 */
+    .header {
+      background: linear-gradient(145deg, #231f1c 0%, #3a322a 100%);
+      color: #f9f6f0;
+      border-radius: var(--radius);
+      padding: 26px 20px 22px;
+      text-align: center;
+      margin-bottom: 14px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+    }
+
+    .header .brand-sub {
+      font-size: 12px;
+      letter-spacing: 2.5px;
+      color: #d6b679;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .header h1 {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+
+    .header h1 span {
+      font-weight: 400;
+      font-size: 18px;
+      color: #dfd6c7;
+    }
+
+    .header p {
+      font-size: 13.5px;
+      color: #e2dcd2;
+      word-break: keep-all;
+    }
+
+    /* 공통 공지 박스 */
+    .notice-box {
+      background: var(--gold-bg);
+      border: 1px solid #e4d4b4;
+      border-left: 4px solid var(--gold);
+      border-radius: 10px;
+      padding: 14px 15px;
+      margin-bottom: 14px;
+      font-size: 13.5px;
+      color: #3b3328;
+      word-break: keep-all;
+    }
+
+    .notice-box strong {
+      display: block;
+      color: #7c591e;
+      margin-bottom: 4px;
+      font-size: 14px;
+    }
+
+    /* 빠른 연락 버튼 */
+    .quick-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .btn-action {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 13px 10px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      transition: transform 0.12s ease;
+    }
+
+    .btn-action:active {
+      transform: scale(0.98);
+    }
+
+    .btn-call {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-sms {
+      background: #ffffff;
+      color: var(--accent);
+      border: 1.5px solid var(--accent);
+    }
+
+    /* 계좌번호 복사 바 */
+    .bank-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 15px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .bank-info .label {
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .bank-info .num {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: 0.2px;
+    }
+
+    .bank-info .holder {
+      font-size: 12.5px;
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .btn-copy {
+      background: var(--gold);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 9px 13px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-copy:active {
+      opacity: 0.85;
+    }
+
+    /* 4대 분야 내비게이션 탭 */
+    .tab-nav {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
+      background: #e9e4da;
+      padding: 5px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+      position: sticky;
+      top: 8px;
+      z-index: 20;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      padding: 9px 4px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      word-break: keep-all;
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    }
+
+    /* 섹션 카드 */
+    .panel {
+      display: none;
+    }
+
+    .panel.active {
+      display: block;
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    }
+
+    .card-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .card-desc {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-bottom: 16px;
+      word-break: keep-all;
+    }
+
+    .sub-heading {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--gold);
+      margin: 18px 0 8px;
+      padding-bottom: 5px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* 홈 요약 카드 링크 */
+    .menu-card {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: #fcfbf8;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 14px 15px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: border-color 0.15s ease;
+    }
+
+    .menu-card:hover, .menu-card:active {
+      border-color: var(--gold);
+      background: var(--gold-bg);
+    }
+
+    .menu-card .m-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      font-size: 15.5px;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .menu-card .m-sub {
+      font-size: 13px;
+      color: var(--muted);
+      word-break: keep-all;
+    }
+
+    /* 가격표 테이블 */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0 14px;
+      font-size: 13.5px;
+    }
+
+    th {
+      background: #f2eee6;
+      color: var(--accent);
+      font-weight: 700;
+      padding: 9px 8px;
+      text-align: left;
+      border-top: 1.5px solid var(--accent);
+      border-bottom: 1px solid var(--border);
+    }
+
+    td {
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      word-break: keep-all;
+    }
+
+    td.price {
+      font-weight: 800;
+      color: var(--gold);
+      white-space: nowrap;
+      text-align: right;
+    }
+
+    th.price-h {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    /* 리스트 및 단계 */
+    ul.clean-list {
+      list-style: none;
+      margin: 8px 0 12px;
+    }
+
+    ul.clean-list li {
+      position: relative;
+      padding-left: 14px;
+      margin-bottom: 7px;
+      font-size: 14px;
+      word-break: keep-all;
+    }
+
+    ul.clean-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--gold);
+      font-weight: bold;
+    }
+
+    .step-item {
+      background: #faf8f4;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 13px;
+      margin-bottom: 8px;
+      font-size: 13.5px;
+      word-break: keep-all;
+    }
+
+    .step-item strong {
+      color: var(--accent);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .tag-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 8px 0 14px;
+    }
+
+    .tag {
+      background: #f3efe6;
+      color: #463d33;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 5px 9px;
+      border-radius: 6px;
+    }
+
+    /* 7대 SNS 그리드 */
+    .sns-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .sns-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 12px;
+      background: #faf8f4;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .sns-link span {
+      font-size: 11.5px;
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .sns-link:active {
+      background: var(--gold-bg);
+    }
+
+    /* 하단 공통 푸터 */
+    .footer-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      font-size: 13px;
+      color: var(--muted);
+      word-break: keep-all;
+    }
+
+    .footer-card h3 {
+      font-size: 15px;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .footer-card p {
+      margin-bottom: 5px;
+    }
+
+    /* 토스트 메시지 */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(30, 29, 27, 0.92);
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      z-index: 99;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- 상단 브랜드 헤더 -->
+    <header class="header">
+      <div class="brand-sub">SUBCHEON · 涉川</div>
+      <h1>섭천 <span>| 종합 안내</span></h1>
+      <p>실전 사주명리 · 현공풍수 · 맞춤형 금속부적 · 섭천장례서비스</p>
+    </header>
+
+    <!-- 공통 부재중 및 방문 안내 -->
+    <div class="notice-box">
+      <strong>📌 매장 방문 및 부재중 안내</strong>
+      현장 풍수 감정 및 장례 의전 일정으로 남포지하상가 라13호 매장이 잠시 비어 있을 수 있습니다. 급한 상담이나 문의는 전화·문자 또는 메신저로 남겨주시면 확인 즉시 회신해 드립니다.
+    </div>
+
+    <!-- 빠른 전화/문자 연결 -->
+    <div class="quick-actions">
+      <a href="tel:01031422629" class="btn-action btn-call">📞 전화 연결 (24시)</a>
+      <a href="sms:01031422629" class="btn-action btn-sms">✉️ 문자 상담 접수</a>
+    </div>
+
+    <!-- 계좌번호 원클릭 복사 -->
+    <div class="bank-card">
+      <div class="bank-info">
+        <div class="label">예약 및 주문 입금 계좌 (터치하여 복사)</div>
+        <div class="num">기업은행 098-105473-04-013</div>
+        <div class="holder">예금주: 섭천 이인희</div>
+      </div>
+      <button type="button" class="btn-copy" onclick="copyAccount()">계좌 복사</button>
+    </div>
+
+    <!-- 5단 내비게이션 탭 -->
+    <nav class="tab-nav" aria-label="분야별 안내 메뉴">
+      <button type="button" class="tab-btn active" onclick="openTab('home', this)">전체</button>
+      <button type="button" class="tab-btn" onclick="openTab('saju', this)">사주</button>
+      <button type="button" class="tab-btn" onclick="openTab('fengshui', this)">풍수</button>
+      <button type="button" class="tab-btn" onclick="openTab('talisman', this)">금속부적</button>
+      <button type="button" class="tab-btn" onclick="openTab('funeral', this)">장례</button>
+    </nav>
+
+    <!-- [탭 0] 전체 메인 허브 -->
+    <section id="tab-home" class="panel active">
+      <div class="card">
+        <div class="card-title">📂 분야별 상세 안내 바로가기</div>
+        <div class="card-desc">원하시는 항목을 선택하시면 상담 비용과 진행 절차를 바로 확인하실 수 있습니다.</div>
+
+        <button type="button" class="menu-card" onclick="switchToTab('saju')">
+          <div class="m-top"><span>1. 실전 사주명리 상담 안내</span><span>→</span></div>
+          <div class="m-sub">예약제 운영 · PDF 보고서 제공 · 사주·1년신수·궁합·작명·출산 및 각종 택일</div>
+        </button>
+
+        <button type="button" class="menu-card" onclick="switchToTab('fengshui')">
+          <div class="m-top"><span>2. 현공풍수 감정 안내</span><span>→</span></div>
+          <div class="m-sub">주택·아파트·상가·사무실·공장·토지매매·이사·여행 및 풍수 인테리어·개운·비보</div>
+        </button>
+
+        <button type="button" class="menu-card" onclick="switchToTab('talisman')">
+          <div class="m-top"><span>3. 맞춤형 금속부적 안내</span><span>→</span></div>
+          <div class="m-sub">사주 간명 후 3일 맞춤 제작 · 평생/대운/세운/직업부적 · 25mm 카보숑 &amp; 0.2mm 메탈 카드</div>
+        </button>
+
+        <button type="button" class="menu-card" onclick="switchToTab('funeral')">
+          <div class="m-top"><span>4. 섭천장례서비스 (24시간 의전)</span><span>→</span></div>
+          <div class="m-sub">예약 장례 상담 · 무빈소장례(120만)·섭장례(220만)·천장례(360만)·섭천장례(600만)</div>
+        </button>
+      </div>
+    </section>
+
+    <!-- [탭 1] 실전 사주명리 -->
+    <section id="tab-saju" class="panel">
+      <div class="card">
+        <div class="card-title">1. 실전 사주명리 상담 안내</div>
+        <div class="card-desc">100% 사전 예약제로 운영되며, 상담 완료 후 분석 내용이 정리된 개인 맞춤 PDF 파일을 제공해 드립니다. 궁금하거나 힘든 일, 어려운 문제 무엇이든 물어보세요.</div>
+
+        <div class="sub-heading">💰 상담 및 택일 비용 안내</div>
+        <table>
+          <thead>
+            <tr>
+              <th>구분</th>
+              <th>상세 안내</th>
+              <th class="price-h">비용</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>핵심 집중 상담</strong></td>
+              <td>1인 기준 <strong>1개 질문</strong> · 30분 · PDF 제공</td>
+              <td class="price">50,000원</td>
+            </tr>
+            <tr>
+              <td><strong>심층 종합 상담</strong></td>
+              <td>1인 기준 <strong>여러 질문</strong> · 1시간 · PDF 제공</td>
+              <td class="price">100,000원</td>
+            </tr>
+            <tr>
+              <td><strong>1년 신수</strong></td>
+              <td>한 해의 운세 흐름 및 길흉 대비</td>
+              <td class="price">100,000원</td>
+            </tr>
+            <tr>
+              <td><strong>기타 좋은 날 잡기</strong></td>
+              <td>이사, 개업, 계약, 결혼 등 목적별 택일</td>
+              <td class="price">150,000원</td>
+            </tr>
+            <tr>
+              <td><strong>궁합</strong></td>
+              <td>두 사람의 기운 조화 및 인연 분석</td>
+              <td class="price">200,000원</td>
+            </tr>
+            <tr>
+              <td><strong>작명</strong></td>
+              <td>사주 용신 맞춤 이름 풀이 (소요 기간 3일)</td>
+              <td class="price">300,000원</td>
+            </tr>
+            <tr>
+              <td><strong>제왕절개일 (출산택일)</strong></td>
+              <td>산모·아이 맞춤 출산 일시 선정 (소요 기간 3일)</td>
+              <td class="price">300,000원</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="sub-heading">📋 예약 및 상담 진행 절차</div>
+        <div class="step-item"><strong>1. 상담료 입금</strong>기업은행 098-105473-04-013 (예금주: 섭천 이인희) 입금 후 예약이 진행됩니다.</div>
+        <div class="step-item"><strong>2. 사전 질문지 발송</strong>입금 확인 후 카톡·문자·SNS로 사전 질문지를 보내드립니다.</div>
+        <div class="step-item"><strong>3. 질문지 회신 및 상담일자 확정</strong>작성하신 질문지를 다시 보내주실 때 희망 상담일자를 함께 받습니다.</div>
+        <div class="step-item"><strong>4. 상담 진행 및 PDF 제공</strong>예약 일자에 상담 진행 후 정리된 PDF 파일을 전달해 드립니다.</div>
+      </div>
+    </section>
+
+    <!-- [탭 2] 현공풍수 -->
+    <section id="tab-fengshui" class="panel">
+      <div class="card">
+        <div class="card-title">2. 현공풍수 감정 안내</div>
+        <div class="card-desc">내가 머무는 곳의 기운이 나와 잘 맞는지 정밀하게 판단하고, 좋지 않은 기운일 경우 개운과 직업별 맞춤 비보를 실시합니다.</div>
+
+        <div class="sub-heading">🧭 감정 및 자문 대상</div>
+        <div class="tag-wrap">
+          <span class="tag">주택</span>
+          <span class="tag">아파트</span>
+          <span class="tag">상가</span>
+          <span class="tag">사무실</span>
+          <span class="tag">공장</span>
+          <span class="tag">토지매매</span>
+          <span class="tag">이사</span>
+          <span class="tag">여행</span>
+          <span class="tag">현공풍수 인테리어</span>
+        </div>
+
+        <ul class="clean-list">
+          <li><strong>현장 출장 방문 감정:</strong> 직접 방문하여 잠자는 방위, 책상 놓는 방위 등 머무는 공간의 풍수 기운을 종합 진단합니다.</li>
+          <li><strong>사람과 공간의 조화 분석:</strong> 머무는 가족·구성원의 사주와 기운을 함께 분석하여 공간과의 궁합을 판단합니다.</li>
+          <li><strong>개운 및 직업별 맞춤 비보:</strong> 흉한 기운은 완화하고 길한 기운을 살리는 현실적 인테리어 및 맞춤 비보를 시행합니다.</li>
+        </ul>
+
+        <div class="sub-heading">💰 현공풍수 감정 비용 안내</div>
+        <table>
+          <thead>
+            <tr>
+              <th>구분</th>
+              <th>포함 내용</th>
+              <th class="price-h">비용</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>주택 · 아파트</strong><br>(24평 이하)</td>
+              <td>기본 감정 + 가족 사주 분석 + 풍수 인테리어</td>
+              <td class="price">1,000,000원</td>
+            </tr>
+            <tr>
+              <td><strong>상가 · 사무실</strong><br>(24평 이하)</td>
+              <td>기본 감정 + 구성원 사주 분석 + 풍수 인테리어</td>
+              <td class="price">2,000,000원</td>
+            </tr>
+          </tbody>
+        </table>
+        <p style="font-size:12.5px; color:var(--muted);">※ 24평 초과 공간 및 공장·토지매매·이사·여행 자문은 문의 시 별도 안내해 드립니다.</p>
+      </div>
+    </section>
+
+    <!-- [탭 3] 맞춤형 금속부적 -->
+    <section id="tab-talisman" class="panel">
+      <div class="card">
+        <div class="card-title">3. 맞춤형 금속부적 안내</div>
+        <div class="card-desc">주문 시 의뢰인의 사주를 먼저 간명하여 개인에게 꼭 맞는 부적을 정밀 각인으로 제작합니다. (제작 기간: 3일)</div>
+
+        <div class="sub-heading">1️⃣ 사주 간명 기반 심층 맞춤 부적 (제작 3일)</div>
+        <table>
+          <thead>
+            <tr>
+              <th>종류</th>
+              <th>설명</th>
+              <th class="price-h">비용</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>평생부적</strong></td>
+              <td>사주 원국을 분석하여 일생을 수호하는 맞춤 부적</td>
+              <td class="price">500,000원</td>
+            </tr>
+            <tr>
+              <td><strong>대운부적</strong></td>
+              <td>10년 대운의 흐름에 맞춰 기운을 보완하는 부적</td>
+              <td class="price">300,000원</td>
+            </tr>
+            <tr>
+              <td><strong>직업부적</strong></td>
+              <td>적성, 승진, 사업, 직장 성취를 돕는 맞춤 부적</td>
+              <td class="price">300,000원</td>
+            </tr>
+            <tr>
+              <td><strong>세운부적</strong></td>
+              <td>한 해(1년)의 액운을 막고 길운을 부르는 부적</td>
+              <td class="price">200,000원</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="sub-heading">2️⃣ 단일 테마 맞춤 부적 (제작 3일)</div>
+        <div class="tag-wrap">
+          <span class="tag">매매부적</span>
+          <span class="tag">건강부적</span>
+          <span class="tag">장수부적</span>
+          <span class="tag">보신부적</span>
+          <span class="tag">여행부적</span>
+          <span class="tag">차사고방지부적</span>
+          <span class="tag">구설방지부적</span>
+          <span class="tag">사랑부적</span>
+          <span class="tag">삼재부적</span>
+          <span class="tag">재수부적</span>
+          <span class="tag">재물부적</span>
+          <span class="tag">기타 맞춤</span>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>규격 및 형태</th>
+              <th>추가 옵션</th>
+              <th class="price-h">기본가</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>원형 카보숑 (25mm)</strong><br>휴대용 키링·펜던트 타입</td>
+              <td>부적 1개 추가 시<br><strong>+10,000원</strong></td>
+              <td class="price">50,000원</td>
+            </tr>
+            <tr>
+              <td><strong>비즈니스 메탈 카드</strong><br>(55×85mm · 두께 0.2mm)</td>
+              <td>부적 1개 추가 시<br><strong>+20,000원</strong></td>
+              <td class="price">50,000원</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- [탭 4] 섭천장례서비스 -->
+    <section id="tab-funeral" class="panel">
+      <div class="card">
+        <div class="card-title">4. 섭천장례서비스 (24시간 의전)</div>
+        <div class="card-desc">국가공인 장례지도사 자격 보유 대표가 정직한 비용과 정성으로 직접 동행합니다.</div>
+
+        <div class="notice-box" style="margin-bottom:14px;">
+          <strong>📋 사전 장례 상담 (예약제 · 50,000원 / 1시간)</strong>
+          장례식장·상조 비교 및 예상 비용 설계 상담입니다. 입금 확인 후 예약 일정을 확정해 드립니다. (임종 직후 긴급 출동은 24시간 전화 즉시 연결)
+        </div>
+
+        <div class="sub-heading">💰 섭천 장례 서비스 상품 안내</div>
+        <table>
+          <thead>
+            <tr>
+              <th>상품명</th>
+              <th>구분</th>
+              <th class="price-h">상품 가격</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>무빈소장례</strong></td>
+              <td>빈소 없이 직계가족 중심 실속 의전</td>
+              <td class="price">1,200,000원</td>
+            </tr>
+            <tr>
+              <td><strong>섭장례</strong></td>
+              <td>소규모 가족장 및 합리적 기본 의전</td>
+              <td class="price">2,200,000원</td>
+            </tr>
+            <tr>
+              <td><strong>천장례</strong></td>
+              <td>일반 조문객 응대 표준 의전 패키지</td>
+              <td class="price">3,600,000원</td>
+            </tr>
+            <tr>
+              <td><strong>섭천장례</strong></td>
+              <td>대규모 조문 및 최고급 프리미엄 의전</td>
+              <td class="price">6,000,000원</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="sub-heading">📦 상품별 포함 항목 안내</div>
+        <ul class="clean-list">
+          <li><strong>제공 내역:</strong> 관, 수의, 봉안함, 입관용품, 빈소용품, 상복, 장의인력, 장의차량 등</li>
+          <li><strong>상세 안내:</strong> 상품별 화장/매장 구분 및 세부 용품 등급은 문의 시 정확하게 상담해 드립니다.</li>
+        </ul>
+
+        <div class="sub-heading">💳 입금 계좌 안내</div>
+        <div class="bank-card" style="margin-bottom:0;">
+          <div class="bank-info">
+            <div class="num">기업은행 098-105473-04-013</div>
+            <div class="holder">예금주: 섭천 이인희</div>
+          </div>
+          <button type="button" class="btn-copy" onclick="copyAccount()">계좌 복사</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 공통 7대 SNS 연결 카드 -->
+    <div class="card">
+      <div class="card-title">🌐 공식 채널 · SNS (@subcheon64384)</div>
+      <div class="card-desc">메신저 문의 및 영상·소식은 아래 공식 채널에서 바로 확인하실 수 있습니다.</div>
+      <div class="sns-grid">
+        <a href="https://www.youtube.com/@subcheon64384" target="_blank" rel="noopener" class="sns-link">유튜브 <span>@subcheon64384</span></a>
+        <a href="https://www.instagram.com/subcheon64384" target="_blank" rel="noopener" class="sns-link">인스타그램 <span>@subcheon64384</span></a>
+        <a href="https://x.com/subcheon64384" target="_blank" rel="noopener" class="sns-link">X (트위터) <span>@subcheon64384</span></a>
+        <a href="https://www.tiktok.com/@subcheon64384" target="_blank" rel="noopener" class="sns-link">틱톡 <span>@subcheon64384</span></a>
+        <a href="https://www.facebook.com/subcheon64384" target="_blank" rel="noopener" class="sns-link">페이스북 <span>@subcheon64384</span></a>
+        <a href="https://t.me/subcheon64384" target="_blank" rel="noopener" class="sns-link">텔레그램 <span>@subcheon64384</span></a>
+        <a href="javascript:void(0)" onclick="copyKakao()" class="sns-link" style="grid-column: span 2;">💬 카카오톡 ID 복사하기 <span>subcheon64384</span></a>
+      </div>
+    </div>
+
+    <!-- 공통 매장 위치 및 사업자 정보 -->
+    <footer class="footer-card">
+      <h3>📍 매장 위치 및 사업자 정보</h3>
+      <p><strong>매장 위치:</strong> 부산광역시 중구 구덕로 44, <strong>남포지하상가 라13호 (섭천)</strong><br>*(지하철 1호선 자갈치역 지하상가 연결 통로 진입)*</p>
+      <p><strong>상호 · 대표:</strong> 섭천 (涉川 / subcheon) · 섭천장례서비스 | 대표 이인희</p>
+      <p><strong>사업자등록번호:</strong> 367-16-02450</p>
+      <p><strong>직통 연락처:</strong> 010-3142-2629 | <strong>이메일:</strong> subcheon64384@gmail.com</p>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast">복사되었습니다.</div>
+
+  <script>
+    function openTab(tabName, btnEl) {
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + tabName).classList.add('active');
+      if (btnEl) btnEl.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function switchToTab(tabName) {
+      const map = { home: 0, saju: 1, fengshui: 2, talisman: 3, funeral: 4 };
+      const btns = document.querySelectorAll('.tab-btn');
+      openTab(tabName, btns[map[tabName]]);
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    function copyText(text, successMsg) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => showToast(successMsg));
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(successMsg);
+      }
+    }
+
+    function copyAccount() {
+      copyText('098-105473-04-013', '기업은행 계좌번호가 복사되었습니다.');
+    }
+
+    function copyKakao() {
+      copyText('subcheon64384', '카카오톡 ID(subcheon64384)가 복사되었습니다.');
+    }
+  </script>
+</body>
+</html>
