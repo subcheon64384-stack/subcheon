@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>섭천(subcheon) 정품 금속수호부적 안내 및 간편결제</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@700;900&family=Noto+Sans+KR:wght@400;500;700;900&display=swap');
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    background-color: #f4f1ea;
+    color: #1a1a1a;
+    line-height: 1.55;
+    padding: 14px;
+  }
+  .container {
+    max-width: 480px;
+    margin: 0 auto;
+    background: #ffffff;
+    border: 2px solid #111111;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+    overflow: hidden;
+  }
+  .header {
+    background: #111111;
+    color: #ffffff;
+    padding: 20px 18px;
+    text-align: center;
+  }
+  .brand-en {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: #d4af37;
+    font-weight: 700;
+  }
+  .header h1 {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 21px;
+    font-weight: 900;
+    margin-top: 4px;
+    letter-spacing: -0.5px;
+  }
+  .store-badge {
+    display: inline-block;
+    margin-top: 8px;
+    background: #2b2b2b;
+    border: 1px solid #d4af37;
+    color: #f5e6b3;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 12px;
+    border-radius: 20px;
+  }
+
+  .section {
+    padding: 18px 16px;
+    border-bottom: 1px solid #e0dcd3;
+  }
+  .section:last-child {
+    border-bottom: none;
+  }
+  .section-label {
+    font-size: 14px;
+    font-weight: 900;
+    margin-bottom: 10px;
+    color: #111111;
+  }
+
+  /* 3종 상품 카드 리스트 */
+  .product-card {
+    border: 1.5px solid #cccccc;
+    background: #faf8f4;
+    padding: 14px;
+    margin-bottom: 10px;
+    position: relative;
+  }
+  .product-card:last-child {
+    margin-bottom: 0;
+  }
+  .product-card.selected {
+    border: 2.5px solid #111111;
+    background: #ffffff;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.07);
+  }
+  .selected-ribbon {
+    display: none;
+    background: #b22222;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 900;
+    padding: 2px 8px;
+    margin-bottom: 6px;
+  }
+  .product-card.selected .selected-ribbon {
+    display: inline-block;
+  }
+  .badge-type {
+    display: inline-block;
+    background: #111111;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    margin-bottom: 6px;
+  }
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 6px;
+  }
+  .product-title {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 18px;
+    font-weight: 900;
+  }
+  .product-price {
+    font-size: 19px;
+    font-weight: 900;
+    color: #b22222;
+  }
+  .desc-text {
+    font-size: 13px;
+    color: #333333;
+    word-break: keep-all;
+  }
+  .desc-list {
+    margin-top: 6px;
+    padding-left: 16px;
+    font-size: 12.5px;
+    color: #444444;
+  }
+  .desc-list li {
+    margin-bottom: 2px;
+  }
+
+  /* 정품 인증 안내 */
+  .auth-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #1c1c1c;
+    color: #ffffff;
+    padding: 14px;
+  }
+  .seal-mark {
+    width: 46px;
+    height: 46px;
+    border: 2px solid #d4af37;
+    color: #d4af37;
+    font-family: 'Noto Serif KR', serif;
+    font-size: 15px;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .auth-text {
+    font-size: 12.5px;
+    line-height: 1.45;
+    word-break: keep-all;
+  }
+
+  /* 간편결제 / 계좌이체 안내 */
+  .pay-title {
+    font-size: 15px;
+    font-weight: 900;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .account-card {
+    background: #f8f9fa;
+    border: 1.5px solid #111111;
+    padding: 16px 14px;
+    text-align: center;
+  }
+  .bank-name {
+    font-size: 14px;
+    font-weight: 900;
+    color: #004ea2;
+  }
+  .account-num {
+    font-size: 21px;
+    font-weight: 900;
+    letter-spacing: 0.5px;
+    margin: 4px 0;
+    color: #111111;
+  }
+  .account-holder {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #333333;
+    margin-bottom: 14px;
+  }
+  .btn-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .btn {
+    width: 100%;
+    padding: 13px;
+    font-size: 14.5px;
+    font-weight: 900;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    display: block;
+    text-align: center;
+  }
+  .btn-copy {
+    background: #111111;
+    color: #ffffff;
+  }
+  .btn-sms {
+    background: #2e7d32;
+    color: #ffffff;
+  }
+  .btn-call {
+    background: #fee500;
+    color: #191919;
+  }
+  .footer {
+    background: #f4f1ea;
+    padding: 16px;
+    text-align: center;
+    font-size: 12px;
+    color: #555555;
+    line-height: 1.6;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <div class="brand-en">SUBCHEON · 涉川</div>
+    <h1>정품 금속수호부적 및 키링 안내</h1>
+    <div class="store-badge" id="storeBadge">취급 제휴점 코드: BS01</div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">섭천 정품 라인업 (3종 한눈에 보기)</div>
+    <div id="productList"></div>
+  </div>
+
+  <div class="section">
+    <div class="auth-box">
+      <div class="seal-mark">涉川</div>
+      <div class="auth-text">
+        <strong>섭천(涉川) 정품 각인 보증</strong><br>
+        아크릴 케이스 뒷면 무광 블랙 메탈 하단에 <strong>涉川(섭천) 인장</strong>이 정밀 각인되어 있습니다.
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="pay-title">
+      <span>무인 셀프 간편결제 (계좌이체)</span>
+      <span style="font-size:11.5px; color:#666;">매장 포스기 비연동</span>
+    </div>
+    <div class="account-card">
+      <div class="bank-name" id="bankName">IBK 기업은행</div>
+      <div class="account-num" id="accountNumber">098-105473-04-013</div>
+      <div class="account-holder" id="accountHolder">예금주: 섭천 이인희</div>
+      <div class="btn-group">
+        <button class="btn btn-copy" id="copyBtn" onclick="copyAccount()">계좌번호 복사하기 (098-105473-04-013)</button>
+        <a class="btn btn-sms" id="smsBtn" href="sms:01031422629">입금 완료 문자 보내기 (선택)</a>
+        <a class="btn btn-call" href="tel:01031422629">상담 및 문의 전화 (010-3142-2629)</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <strong>섭천(subcheon) 남포직영점 서브체언</strong><br>
+    부산광역시 중구 구덕로 44 남포지하상가 라13호<br>
+    상담 및 제휴 문의: 010-3142-2629
+  </div>
+</div>
+
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const storeCode = (params.get('store') || 'BS01').toUpperCase();
+  const itemParam = params.get('item') || 'yang';
+  const ganjiParam = params.get('ganji') || '';
+
+  // 추후 제휴 매장별 전용 계좌/가상계좌 발급 시 아래 객체에 매장코드별 계좌만 추가하면 자동 전환됨
+  const STORE_ACCOUNTS = {
+    DEFAULT: {
+      bank: 'IBK 기업은행',
+      number: '098-105473-04-013',
+      holder: '예금주: 섭천 이인희'
+    }
+    // 예시: 'BS01': { bank: 'IBK 기업은행', number: '000-000000-00-000', holder: '예금주: 섭천 이인희' }
+  };
+
+  const activeAccount = STORE_ACCOUNTS[storeCode] || STORE_ACCOUNTS.DEFAULT;
+  document.getElementById('storeBadge').textContent = `취급 제휴점 코드: ${storeCode}`;
+  document.getElementById('bankName').textContent = activeAccount.bank;
+  document.getElementById('accountNumber').textContent = activeAccount.number;
+  document.getElementById('accountHolder').textContent = activeAccount.holder;
+  document.getElementById('copyBtn').textContent = `계좌번호 복사하기 (${activeAccount.number})`;
+
+  const ITEM_NAMES = {
+    yang: '재수·행운 양부적(30,000원)',
+    keyring: '60간지 수호 키링(40,000원)',
+    yinyang: '재수·행운 음양부적(50,000원)'
+  };
+  const selectedItemLabel = ITEM_NAMES[itemParam] || '섭천 수호부적';
+  const smsBody = encodeURIComponent(`[${storeCode}] ${selectedItemLabel} 계좌이체 입금 완료했습니다.`);
+  document.getElementById('smsBtn').href = `sms:01031422629?body=${smsBody}`;
+
+  const PRODUCTS = [
+    {
+      key: 'yang',
+      badge: '양(陽) 기운 · 행운 수호',
+      title: '재수·행운 양(陽)부적',
+      price: '30,000원',
+      desc: '0.2mm 무광 블랙 아노다이징 알루미늄 카드에 양(陽)의 행운과 재수 기운을 정밀 레이저 각인한 기본형 수호부적입니다.',
+      points: [
+        '구성: 0.2mm 금속 양부적 + 투명 자석 아크릴 케이스',
+        '뒷면 하단 涉川(섭천) 정품 인장 각인 확인'
+      ]
+    },
+    {
+      key: 'keyring',
+      badge: '60간지 수호 + 재물·재수 쌍부적',
+      title: ganjiParam ? `60간지 수호 키링 (${ganjiParam}생)` : '60간지 수호 양면 키링',
+      price: '40,000원',
+      desc: '앞면에는 태어난 해의 60간지 수호부적을, 뒷면에는 재물·재수 쌍부적을 양면 정밀 각인한 열쇠고리형 수호부적입니다.',
+      points: [
+        '구성: 양면 각인 60간지 금속 키링',
+        '차량 키, 가방, 지갑 고리에 상시 휴대 가능'
+      ]
+    },
+    {
+      key: 'yinyang',
+      badge: '음양(陰陽) 조화 · 쌍부적 프리미엄',
+      title: '재수·행운 음양(陰陽)부적',
+      price: '50,000원',
+      desc: '양(陽)의 재수·행운 기운과 음(陰)의 재물 보호·액운 차단 기운을 함께 담아 음양의 균형을 맞춘 고급형 수호부적입니다.',
+      points: [
+        '구성: 0.2mm 금속 음양부적 + 투명 자석 아크릴 케이스',
+        '뒷면 하단 涉川(섭천) 정품 인장 각인 확인'
+      ]
+    }
+  ];
+
+  const ordered = [
+    ...PRODUCTS.filter(p => p.key === itemParam),
+    ...PRODUCTS.filter(p => p.key !== itemParam)
+  ];
+
+  const listEl = document.getElementById('productList');
+  ordered.forEach((p) => {
+    const isSelected = (p.key === itemParam && params.has('item'));
+    const card = document.createElement('div');
+    card.className = 'product-card' + (isSelected ? ' selected' : '');
+    card.innerHTML = `
+      ${isSelected ? '<div class="selected-ribbon">현재 스캔하신 상품</div>' : ''}
+      <div><span class="badge-type">${p.badge}</span></div>
+      <div class="card-top">
+        <div class="product-title">${p.title}</div>
+        <div class="product-price">${p.price}</div>
+      </div>
+      <div class="desc-text">${p.desc}</div>
+      <ul class="desc-list">
+        ${p.points.map(pt => `<li>${pt}</li>`).join('')}
+      </ul>
+    `;
+    listEl.appendChild(card);
+  });
+
+  function copyAccount() {
+    navigator.clipboard.writeText(activeAccount.number).then(() => {
+      alert(`${activeAccount.bank} 계좌번호가 복사되었습니다.\n${activeAccount.number} (섭천 이인희)`);
+    }).catch(() => {
+      alert(`${activeAccount.bank} ${activeAccount.number} (섭천 이인희)`);
+    });
+  }
+</script>
+
+</body>
+</html>
