@@ -72,7 +72,7 @@
     color: #111111;
   }
 
-  /* 3종 상품 카드 리스트 */
+  /* 상품 카드 리스트 */
   .product-card {
     border: 1.5px solid #cccccc;
     background: #faf8f4;
@@ -117,11 +117,11 @@
   }
   .product-title {
     font-family: 'Noto Serif KR', serif;
-    font-size: 18px;
+    font-size: 17px;
     font-weight: 900;
   }
   .product-price {
-    font-size: 19px;
+    font-size: 18px;
     font-weight: 900;
     color: #b22222;
   }
@@ -249,7 +249,7 @@
   </div>
 
   <div class="section">
-    <div class="section-label">섭천 정품 라인업 (3종 한눈에 보기)</div>
+    <div class="section-label">섭천 정품 라인업 (4종 한눈에 보기)</div>
     <div id="productList"></div>
   </div>
 
@@ -290,8 +290,11 @@
 <script>
   const params = new URLSearchParams(window.location.search);
   const storeCode = (params.get('store') || 'BS01').toUpperCase();
-  const itemParam = params.get('item') || 'yang';
+  const rawItem = params.get('item') || 'yang';
   const ganjiParam = params.get('ganji') || '';
+
+  // item=60ganji_01 ~ 60ganji_60 형태로 들어와도 '60ganji'로 자동 인식
+  const itemParam = rawItem.startsWith('60ganji') ? '60ganji' : rawItem;
 
   // 추후 제휴 매장별 전용 계좌/가상계좌 발급 시 아래 객체에 매장코드별 계좌만 추가하면 자동 전환됨
   const STORE_ACCOUNTS = {
@@ -300,7 +303,6 @@
       number: '098-105473-04-013',
       holder: '예금주: 섭천 이인희'
     }
-    // 예시: 'BS01': { bank: 'IBK 기업은행', number: '000-000000-00-000', holder: '예금주: 섭천 이인희' }
   };
 
   const activeAccount = STORE_ACCOUNTS[storeCode] || STORE_ACCOUNTS.DEFAULT;
@@ -312,8 +314,9 @@
 
   const ITEM_NAMES = {
     yang: '재수·행운 양부적(30,000원)',
-    keyring: '60간지 수호 키링(40,000원)',
-    yinyang: '재수·행운 음양부적(50,000원)'
+    keyring: ganjiParam ? `60간지 수호 키링 [${ganjiParam}](40,000원)` : '60간지 수호 키링(40,000원)',
+    yinyang: '재수·행운 음양부적(50,000원)',
+    '60ganji': ganjiParam ? `60간지 금속부적 [${ganjiParam}](50,000원)` : '60간지 아크릴 금속부적(50,000원)'
   };
   const selectedItemLabel = ITEM_NAMES[itemParam] || '섭천 수호부적';
   const smsBody = encodeURIComponent(`[${storeCode}] ${selectedItemLabel} 계좌이체 입금 완료했습니다.`);
@@ -332,17 +335,6 @@
       ]
     },
     {
-      key: 'keyring',
-      badge: '60간지 수호 + 재물·재수 쌍부적',
-      title: ganjiParam ? `60간지 수호 키링 (${ganjiParam}생)` : '60간지 수호 양면 키링',
-      price: '40,000원',
-      desc: '앞면에는 태어난 해의 60간지 수호부적을, 뒷면에는 재물·재수 쌍부적을 양면 정밀 각인한 열쇠고리형 수호부적입니다.',
-      points: [
-        '구성: 양면 각인 60간지 금속 키링',
-        '차량 키, 가방, 지갑 고리에 상시 휴대 가능'
-      ]
-    },
-    {
       key: 'yinyang',
       badge: '음양(陰陽) 조화 · 쌍부적 프리미엄',
       title: '재수·행운 음양(陰陽)부적',
@@ -351,6 +343,28 @@
       points: [
         '구성: 0.2mm 금속 음양부적 + 투명 자석 아크릴 케이스',
         '뒷면 하단 涉川(섭천) 정품 인장 각인 확인'
+      ]
+    },
+    {
+      key: '60ganji',
+      badge: '60간지 맞춤 수호 · 55×82mm',
+      title: ganjiParam ? `60간지 금속부적 (${ganjiParam})` : '60간지 아크릴 금속부적',
+      price: '50,000원',
+      desc: '55×82×0.2mm 무광 블랙 알루미늄 카드에 태어난 해의 60간지 수호 기운을 정밀 레이저 각인한 프리미엄 아크릴 케이스형 부적입니다.',
+      points: [
+        '구성: 55×82×0.2mm 60간지 금속부적 + 투명 자석 아크릴 케이스',
+        '뒷면 하단 涉川(섭천) 정품 인장 각인 확인'
+      ]
+    },
+    {
+      key: 'keyring',
+      badge: '60간지 수호 + 재물·재수 쌍부적',
+      title: ganjiParam ? `60간지 수호 키링 (${ganjiParam}생)` : '60간지 수호 양면 키링',
+      price: '40,000원',
+      desc: '앞면에는 태어난 해의 60간지 수호부적을, 뒷면에는 재물·재수 쌍부적을 양면 정밀 각인한 열쇠고리형 수호부적입니다.',
+      points: [
+        '구성: 양면 각인 60간지 금속 키링',
+        '차량 키, 가방, 지갑 고리에 상시 휴대 가능'
       ]
     }
   ];
