@@ -1,0 +1,1644 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>S-TYPE 사전 상담지 (KO / EN / JA / ZH)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap');
+    body {
+      font-family: 'Noto Sans KR', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f4f6f9;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .pill-radio:checked + .pill-box {
+      background-color: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+      font-weight: 700;
+    }
+    .lang-btn.active {
+      background-color: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+      font-weight: 800;
+    }
+    .step-pill.active {
+      background-color: #d97706;
+      color: #ffffff;
+      border-color: #d97706;
+    }
+    .step-pill.done {
+      background-color: #fef3c7;
+      color: #92400e;
+      border-color: #f59e0b;
+    }
+    .hl-pulse {
+      animation: pulseRing 1.3s ease-in-out infinite;
+    }
+    @keyframes pulseRing {
+      0%, 100% { box-shadow: 0 0 0 2px #f59e0b; }
+      50% { box-shadow: 0 0 0 5px rgba(245, 158, 11, 0.35); }
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-screen pb-28">
+
+  <!-- Sticky Top Bar -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-xl mx-auto px-4 py-2.5 space-y-2">
+      <div class="flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5">
+            <span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-extrabold tracking-wide whitespace-nowrap">S-TYPE</span>
+            <span class="text-[11px] font-semibold text-slate-500 whitespace-nowrap">by 섭천 SUBCHEON</span>
+          </div>
+          <h1 id="t_title" class="text-base sm:text-lg font-extrabold text-slate-900 truncate mt-0.5">사전 상담지</h1>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="btnOpenGuide" type="button" class="px-2.5 py-1.5 rounded-lg bg-amber-50 border border-amber-300 text-[11px] sm:text-xs font-extrabold text-amber-800 hover:bg-amber-100 whitespace-nowrap">작성 예시</button>
+          <button id="btnReset" type="button" class="px-2.5 py-1.5 rounded-lg border border-slate-200 text-[11px] sm:text-xs font-semibold text-slate-500 hover:bg-slate-100 whitespace-nowrap">초기화</button>
+        </div>
+      </div>
+
+      <!-- 4-Language Selector -->
+      <div class="grid grid-cols-4 gap-1.5">
+        <button type="button" data-lang="ko" class="lang-btn active py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-700 transition">한국어</button>
+        <button type="button" data-lang="en" class="lang-btn py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-700 transition">English</button>
+        <button type="button" data-lang="ja" class="lang-btn py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-700 transition">日本語</button>
+        <button type="button" data-lang="zh" class="lang-btn py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-700 transition">中文</button>
+      </div>
+
+      <!-- 4-Step Indicator -->
+      <div class="grid grid-cols-4 gap-1 text-center text-[11px] font-bold">
+        <button type="button" data-step="1" id="stepBtn1" class="step-pill active py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-slate-600 transition whitespace-nowrap">1. 기본</button>
+        <button type="button" data-step="2" id="stepBtn2" class="step-pill py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-slate-600 transition whitespace-nowrap">2. 환경</button>
+        <button type="button" data-step="3" id="stepBtn3" class="step-pill py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-slate-600 transition whitespace-nowrap">3. 연도표</button>
+        <button type="button" data-step="4" id="stepBtn4" class="step-pill py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-slate-600 transition whitespace-nowrap">4. 전송</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-xl mx-auto px-4 pt-4 space-y-4">
+
+    <!-- ===================================================
+         STEP 1: 기본 정보 & 핵심 질문
+    ==================================================== -->
+    <section id="step1" class="space-y-4">
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-4">
+        <div class="flex items-start justify-between gap-2 bg-amber-50 border border-amber-200/80 rounded-xl p-3">
+          <p id="t_intro" class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+            정확한 맞춤 상담 준비를 위한 질문지입니다. 아시는 내용만 편하게 적어 주세요.
+          </p>
+        </div>
+
+        <!-- Name & Phone -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label id="t_lblName" for="fName" class="block text-sm font-bold text-slate-800 mb-1.5">성명 또는 호칭 *</label>
+            <input id="fName" type="text" placeholder="예: 홍길동 (가명 가능)" class="w-full px-3.5 py-3 rounded-xl border border-slate-300 bg-white text-base focus:outline-none focus:border-amber-500" />
+          </div>
+          <div>
+            <label id="t_lblPhone" for="fPhone" class="block text-sm font-bold text-slate-800 mb-1.5">연락처 / 전화번호 (선택)</label>
+            <input id="fPhone" type="tel" inputmode="tel" placeholder="예: 010-1234-5678 / +81-90-..." class="w-full px-3.5 py-3 rounded-xl border border-slate-300 bg-white text-base focus:outline-none focus:border-amber-500" />
+          </div>
+        </div>
+
+        <!-- Gender (4 Options) -->
+        <div>
+          <span id="t_lblGender" class="block text-sm font-bold text-slate-800 mb-1.5">성별 *</span>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <label class="cursor-pointer">
+              <input type="radio" name="gender" value="남성" class="sr-only pill-radio" />
+              <div id="t_optMale" class="pill-box py-2.5 text-center rounded-xl border border-slate-300 bg-slate-50 text-xs sm:text-sm transition whitespace-nowrap">남성</div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="gender" value="여성" class="sr-only pill-radio" checked />
+              <div id="t_optFemale" class="pill-box py-2.5 text-center rounded-xl border border-slate-300 bg-slate-50 text-xs sm:text-sm transition whitespace-nowrap">여성</div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="gender" value="남에서 여로" class="sr-only pill-radio" />
+              <div id="t_optMtf" class="pill-box py-2.5 text-center rounded-xl border border-slate-300 bg-slate-50 text-xs sm:text-sm transition whitespace-nowrap">남에서 여로</div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="gender" value="여에서 남으로" class="sr-only pill-radio" />
+              <div id="t_optFtm" class="pill-box py-2.5 text-center rounded-xl border border-slate-300 bg-slate-50 text-xs sm:text-sm transition whitespace-nowrap">여에서 남으로</div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Calendar Type -->
+        <div>
+          <span id="t_lblCal" class="block text-sm font-bold text-slate-800 mb-1.5">생년월일 기준</span>
+          <div class="grid grid-cols-3 gap-2">
+            <label class="cursor-pointer">
+              <input type="radio" name="calType" value="양력" class="sr-only pill-radio" checked />
+              <div id="t_optSolar" class="pill-box py-2.5 text-center rounded-xl border border-slate-300 bg-slate-50 text-sm transition">양력</div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="calType" value="음력(평달)" class="sr-only pill-radio" />
+              <div id="t_optLunar" class="pill-box py-2.5 text-center rounded-xl border border-slate-300 bg-slate-50 text-sm transition">음력(평)</div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="calType" value="음력(윤달)" class="sr-only pill-radio" />
+              <div id="t_optLeap" class="pill-box py-2.5 text-center rounded-xl border border-slate-300 bg-slate-50 text-sm transition">음력(윤)</div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Birth Date (0-9 Numeric Boxes) -->
+        <div>
+          <label id="t_lblBirthDate" class="block text-sm font-bold text-slate-800 mb-1.5">생년월일 (숫자만 입력) *</label>
+          <div class="grid grid-cols-12 gap-2 items-center">
+            <input id="fYear" type="text" inputmode="numeric" maxlength="4" placeholder="1974" class="col-span-5 px-3 py-3 rounded-xl border border-slate-300 text-center text-lg font-bold focus:outline-none focus:border-amber-500" />
+            <input id="fMonth" type="text" inputmode="numeric" maxlength="2" placeholder="08" class="col-span-3 px-2 py-3 rounded-xl border border-slate-300 text-center text-lg font-bold focus:outline-none focus:border-amber-500" />
+            <input id="fDay" type="text" inputmode="numeric" maxlength="2" placeholder="19" class="col-span-4 px-2 py-3 rounded-xl border border-slate-300 text-center text-lg font-bold focus:outline-none focus:border-amber-500" />
+          </div>
+          <p id="t_hintDate" class="text-xs text-slate-500 mt-1">연도 4자리 → 월 2자리 → 일 2자리 순서로 자동 이동합니다. 출생연도에 맞춰 3단계 형광펜 연도표가 자동 생성됩니다.</p>
+        </div>
+
+        <!-- Birth Time (24h Numeric) & Accuracy -->
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+          <div class="sm:col-span-5">
+            <label id="t_lblBirthTime" class="block text-sm font-bold text-slate-800 mb-1.5">태어난 시각 (24시)</label>
+            <div class="grid grid-cols-11 gap-1 items-center">
+              <input id="fHour" type="text" inputmode="numeric" maxlength="2" placeholder="14" class="col-span-5 px-2 py-3 rounded-xl border border-slate-300 text-center text-lg font-bold focus:outline-none focus:border-amber-500" />
+              <span class="col-span-1 text-center font-extrabold text-slate-400">:</span>
+              <input id="fMin" type="text" inputmode="numeric" maxlength="2" placeholder="30" class="col-span-5 px-2 py-3 rounded-xl border border-slate-300 text-center text-lg font-bold focus:outline-none focus:border-amber-500" />
+            </div>
+          </div>
+          <div class="sm:col-span-7">
+            <span id="t_lblTimeAcc" class="block text-sm font-bold text-slate-800 mb-1.5">시각 정확도</span>
+            <div class="grid grid-cols-3 gap-1.5">
+              <label class="cursor-pointer">
+                <input type="radio" name="timeAcc" value="정확함" class="sr-only pill-radio" checked />
+                <div id="t_optExact" class="pill-box py-3 text-center rounded-xl border border-slate-300 bg-slate-50 text-xs sm:text-sm transition">정확함</div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="timeAcc" value="대략 추정" class="sr-only pill-radio" />
+                <div id="t_optApprox" class="pill-box py-3 text-center rounded-xl border border-slate-300 bg-slate-50 text-xs sm:text-sm transition">대략 추정</div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="timeAcc" value="모름" class="sr-only pill-radio" />
+                <div id="t_optUnknown" class="pill-box py-3 text-center rounded-xl border border-slate-300 bg-slate-50 text-xs sm:text-sm transition">모름</div>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 Places: Birth / Grew Up / Current -->
+        <div class="grid grid-cols-1 gap-3 pt-1">
+          <div>
+            <label id="t_lblOrigin" for="fOrigin" class="block text-sm font-bold text-slate-800 mb-1.5">태어난 곳 (도시/국가)</label>
+            <input id="fOrigin" type="text" placeholder="예: 부산 동래구 / Tokyo, Japan" class="w-full px-3.5 py-3 rounded-xl border border-slate-300 text-sm sm:text-base focus:outline-none focus:border-amber-500" />
+          </div>
+          <div>
+            <label id="t_lblGrewUp" for="fGrewUp" class="block text-sm font-bold text-slate-800 mb-1.5">성장한 곳 (주 성장지 · 도시/국가)</label>
+            <input id="fGrewUp" type="text" placeholder="예: 경남 창원시 / Osaka, Japan" class="w-full px-3.5 py-3 rounded-xl border border-slate-300 text-sm sm:text-base focus:outline-none focus:border-amber-500" />
+          </div>
+          <div>
+            <label id="t_lblCurrent" for="fCurrent" class="block text-sm font-bold text-slate-800 mb-1.5">현재 사는 곳 (도시/국가)</label>
+            <input id="fCurrent" type="text" placeholder="예: 부산 수영구 / Seoul" class="w-full px-3.5 py-3 rounded-xl border border-slate-300 text-sm sm:text-base focus:outline-none focus:border-amber-500" />
+          </div>
+          <div>
+            <label id="t_lblAddress" for="fAddress" class="block text-sm font-bold text-slate-800 mb-1.5">현재 상세 주소 (선택)</label>
+            <input id="fAddress" type="text" placeholder="예: 부산 수영구 ○○로 12, 101동 502호 (우편물/방위 확인용)" class="w-full px-3.5 py-3 rounded-xl border border-slate-300 text-sm sm:text-base focus:outline-none focus:border-amber-500" />
+          </div>
+        </div>
+
+        <!-- Core Questions -->
+        <div class="pt-1 space-y-2.5">
+          <div>
+            <label id="t_lblQ1" for="fQ1" class="block text-sm font-bold text-amber-800 mb-1.5">가장 궁금한 질문 1 *</label>
+            <textarea id="fQ1" rows="2" placeholder="예: 내년 상반기 이직·사업 확장 시기가 적절한지 궁금합니다." class="w-full px-3.5 py-3 rounded-xl border border-amber-300 bg-amber-50/40 text-sm sm:text-base focus:outline-none focus:border-amber-500"></textarea>
+          </div>
+          <div>
+            <label id="t_lblQ2" for="fQ2" class="block text-sm font-bold text-slate-800 mb-1.5">추가로 궁금한 질문 2 (선택)</label>
+            <textarea id="fQ2" rows="2" placeholder="예: 이사 방향, 건강, 연애·결혼, 재물 등" class="w-full px-3.5 py-3 rounded-xl border border-slate-300 text-sm sm:text-base focus:outline-none focus:border-amber-500"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" id="btnToStep2" class="w-full py-3.5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-base shadow transition">다음 단계 →</button>
+    </section>
+
+    <!-- ===================================================
+         STEP 2: 현재 환경 체크 (선택 입력)
+    ==================================================== -->
+    <section id="step2" class="hidden space-y-4">
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-4">
+        <div>
+          <h2 id="t_s2Title" class="text-base font-extrabold text-slate-900">현재 생활 · 환경 체크 (선택)</h2>
+          <p id="t_s2Desc" class="text-xs text-slate-500 mt-0.5">편하게 고르실 수 있는 항목만 선택해 주세요.</p>
+        </div>
+
+        <div>
+          <label id="t_lblMarital" for="fMarital" class="block text-sm font-bold text-slate-800 mb-1.5">현재 혼인·연애 상태</label>
+          <select id="fMarital" class="w-full px-3 py-3 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:border-amber-500">
+            <option value="미입력">-</option>
+            <option value="미혼">미혼</option>
+            <option value="연애 중">연애 중</option>
+            <option value="동거 중">동거 중</option>
+            <option value="기혼(동거부부)">기혼 (동거부부)</option>
+            <option value="기혼(주말부부·별거)">기혼 (주말부부·별거)</option>
+            <option value="이혼(돌싱)">이혼</option>
+            <option value="재혼/삼혼">재혼 / 삼혼</option>
+            <option value="사별">사별</option>
+          </select>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label id="t_lblWorkType" for="fWorkType" class="block text-sm font-bold text-slate-800 mb-1.5">현재 일 형태</label>
+            <select id="fWorkType" class="w-full px-3 py-3 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:border-amber-500">
+              <option value="미입력">-</option>
+              <option value="직장인(월급)">직장인</option>
+              <option value="자영업·사업">자영업 / 사업</option>
+              <option value="프리랜서">프리랜서</option>
+              <option value="학업·준비">학생 / 준비 중</option>
+              <option value="휴식·가사">휴식 / 가사</option>
+            </select>
+          </div>
+          <div>
+            <label id="t_lblJob" for="fJob" class="block text-sm font-bold text-slate-800 mb-1.5">직종 / 전공 (선택)</label>
+            <input id="fJob" type="text" placeholder="예: 요식업, 간호학, IT" class="w-full px-3 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-amber-500" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label id="t_lblRadius" for="fRadius" class="block text-sm font-bold text-slate-800 mb-1.5">일상 이동 반경 / 출장</label>
+            <select id="fRadius" class="w-full px-3 py-3 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:border-amber-500">
+              <option value="미입력">-</option>
+              <option value="좁음(동네 중심)">동네 중심 (좁음)</option>
+              <option value="시내 출퇴근">시내권 출퇴근</option>
+              <option value="광역·타지역 잦음">타지역·지방 이동 잦음</option>
+              <option value="출장·해외 잦음">출장·해외 이동 잦음</option>
+            </select>
+          </div>
+          <div>
+            <label id="t_lblDrive" for="fDrive" class="block text-sm font-bold text-slate-800 mb-1.5">운전 여부</label>
+            <select id="fDrive" class="w-full px-3 py-3 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:border-amber-500">
+              <option value="미입력">-</option>
+              <option value="비운전(대중교통)">운전 안 함</option>
+              <option value="가끔 운전">가끔 운전</option>
+              <option value="매일 자가운전">매일 운전</option>
+              <option value="장거리·운수직">장거리·영업 운전</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label id="t_lblDrink" for="fDrink" class="block text-sm font-bold text-slate-800 mb-1.5">음주</label>
+            <select id="fDrink" class="w-full px-3 py-3 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:border-amber-500">
+              <option value="미입력">-</option>
+              <option value="안 함">안 함</option>
+              <option value="월 1~2회">월 1~2회</option>
+              <option value="주 1~2회">주 1~2회</option>
+              <option value="주 3회 이상">주 3회 이상</option>
+            </select>
+          </div>
+          <div>
+            <label id="t_lblSmoke" for="fSmoke" class="block text-sm font-bold text-slate-800 mb-1.5">흡연</label>
+            <select id="fSmoke" class="w-full px-3 py-3 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:border-amber-500">
+              <option value="미입력">-</option>
+              <option value="비흡연">비흡연</option>
+              <option value="흡연">흡연</option>
+              <option value="금연 중">금연 중</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label id="t_lblRel" for="fRel" class="block text-sm font-bold text-slate-800 mb-1.5">현재 종교</label>
+            <select id="fRel" class="w-full px-3 py-3 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:border-amber-500">
+              <option value="미입력">-</option>
+              <option value="무교">무교</option>
+              <option value="불교">불교</option>
+              <option value="기독교">기독교</option>
+              <option value="천주교">천주교</option>
+              <option value="기타">기타</option>
+            </select>
+          </div>
+          <div>
+            <label id="t_lblGod" for="fGod" class="block text-sm font-bold text-slate-800 mb-1.5">신은 존재한다고 생각하시나요?</label>
+            <select id="fGod" class="w-full px-3 py-3 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:border-amber-500">
+              <option value="미입력">-</option>
+              <option value="있다">있다</option>
+              <option value="없다">없다</option>
+              <option value="모르겠다">모르겠다</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label id="t_lblFamilyNote" for="fFamilyNote" class="block text-sm font-bold text-slate-800 mb-1.5">부모님 · 가족 · 배우자 정보 (선택)</label>
+          <textarea id="fFamilyNote" rows="2" placeholder="예: 부친 별세(2021), 모친 생존(1950년생), 배우자(1984년생)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-amber-500"></textarea>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5">
+        <button type="button" id="btnBackTo1" class="py-3.5 rounded-2xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-bold text-base transition">← 이전</button>
+        <button type="button" id="btnToStep3" class="py-3.5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-base shadow transition">다음 단계 →</button>
+      </div>
+    </section>
+
+    <!-- ===================================================
+         STEP 3: 10개 주제 탭 + 형광펜 연도 표 (출생 ~ 2026)
+    ==================================================== -->
+    <section id="step3" class="hidden space-y-3">
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <h2 id="t_tlTitle" class="text-base font-extrabold text-slate-900">주제별 형광펜 연도표 (출생~2026)</h2>
+            <p id="t_tlDesc" class="text-xs text-slate-500 mt-0.5 leading-relaxed">
+              위에서 주제를 고른 뒤 <strong>시작 연도 → 끝 연도</strong>를 두 번 누르면 형광펜처럼 한 줄로 칠해지고 입력창이 열립니다. (1년짜리는 같은 연도를 두 번 탭!)
+            </p>
+          </div>
+          <button type="button" id="btnGuideStep3" class="px-2.5 py-1.5 rounded-lg bg-amber-50 border border-amber-300 text-[11px] font-extrabold text-amber-800 whitespace-nowrap shrink-0">예시 보기</button>
+        </div>
+
+        <!-- Missing Birth Year Prompt -->
+        <div id="tlNoYearBox" class="hidden rounded-xl border border-amber-300 bg-amber-50 p-4 text-center space-y-2.5">
+          <p id="t_tlNoYearMsg" class="text-sm font-bold text-amber-900">1단계에서 출생연도(4자리)를 먼저 입력해 주세요.</p>
+          <button type="button" id="btnJumpToStep1" class="px-4 py-2 rounded-xl bg-amber-600 text-white text-xs font-extrabold">← 1단계로 이동</button>
+        </div>
+
+        <!-- Controls when birthYear valid -->
+        <div id="tlControls" class="space-y-2.5">
+          <!-- 10 Topic Tabs -->
+          <div id="topicTabs" class="grid grid-cols-2 sm:grid-cols-5 gap-1.5"></div>
+
+          <!-- Active Topic Banner + Sort -->
+          <div id="activeTopicBar" class="flex flex-wrap items-center justify-between gap-2 rounded-xl border px-3 py-2">
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <span id="activeTopicDot" class="w-3 h-3 rounded-full shrink-0"></span>
+                <span id="activeTopicName" class="text-xs sm:text-sm font-extrabold text-slate-900 truncate"></span>
+                <span id="activeTopicCount" class="text-[11px] font-bold text-slate-600 whitespace-nowrap"></span>
+              </div>
+              <p id="activeTopicHint" class="text-[11px] text-slate-600 mt-0.5"></p>
+            </div>
+            <button type="button" id="btnTlSort" class="px-2.5 py-1 rounded-lg border border-slate-300 bg-white text-[11px] font-bold text-slate-700 whitespace-nowrap shrink-0">과거 → 현재</button>
+          </div>
+
+          <!-- Pending Start-Year Selection Banner -->
+          <div id="pendingBanner" class="hidden flex items-center justify-between gap-2 rounded-xl bg-slate-900 text-white px-3.5 py-2.5 text-xs font-bold shadow">
+            <span id="pendingText"></span>
+            <button type="button" id="btnCancelPending" class="px-2 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-[11px] font-bold whitespace-nowrap">취소</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Visual Year Table (birthYear .. 2026) with Highlighter Strips -->
+      <div id="yearTableWrap" class="hidden bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="grid grid-cols-12 bg-slate-100 border-b border-slate-200 text-[11px] font-extrabold text-slate-600 px-3 py-2">
+          <div id="t_colYear" class="col-span-3">연도 (나이)</div>
+          <div id="t_colBar" class="col-span-9">형광펜 구간 (눌러서 칠하기 · 수정)</div>
+        </div>
+        <div id="yearTableBody" class="divide-y divide-slate-100"></div>
+      </div>
+
+      <!-- Current Topic Saved Spans Summary -->
+      <div id="topicSpanSummary" class="hidden bg-white rounded-2xl border border-slate-200 p-3.5 shadow-sm space-y-2">
+        <h3 id="t_savedSpansTitle" class="text-xs font-extrabold text-slate-700">이 주제에 기록된 구간</h3>
+        <div id="topicSpanList" class="space-y-1.5"></div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5 pt-1">
+        <button type="button" id="btnBackTo2" class="py-3.5 rounded-2xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-bold text-base transition">← 이전</button>
+        <button type="button" id="btnToStep4" class="py-3.5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-base shadow transition">다음 단계 →</button>
+      </div>
+    </section>
+
+    <!-- ===================================================
+         STEP 4: 비밀 보장 동의 & 메신저 전송
+    ==================================================== -->
+    <section id="step4" class="hidden space-y-4">
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-4">
+        <h2 id="t_s4Title" class="text-base font-extrabold text-slate-900">비밀 보장 안내 및 동의</h2>
+        <div id="t_privacyBox" class="rounded-xl bg-slate-50 border border-slate-200 p-3.5 text-sm text-slate-700 leading-relaxed space-y-1.5">
+          <p>• 입력하신 내용은 <strong>예약하신 상담 준비</strong> 외에 어떤 용도로도 사용하지 않습니다.</p>
+          <p>• 제3자에게 공유하거나 후기·콘텐츠 소재로 절대 사용하지 않습니다.</p>
+          <p>• 상담 종료 후 <strong>30일 이내(또는 요청 시 즉시)</strong> 안전하게 삭제합니다.</p>
+        </div>
+
+        <label class="cursor-pointer flex items-start gap-2.5 p-3 rounded-xl border border-amber-300 bg-amber-50/70">
+          <input id="fAgree" type="checkbox" class="mt-0.5 w-5 h-5 accent-amber-600 shrink-0" />
+          <span id="t_agreeTxt" class="text-sm font-bold text-slate-900">위 비밀 보장 및 개인정보 이용 안내를 확인했으며 동의합니다. *</span>
+        </label>
+
+        <div class="space-y-1.5">
+          <span id="t_previewLbl" class="block text-xs font-bold text-slate-500">보낼 내용 미리보기 (외국어 선택 시 한국어 항목명 자동 병기)</span>
+          <textarea id="summaryPreview" readonly rows="13" class="w-full p-3 rounded-xl bg-slate-900 text-slate-100 text-xs font-mono leading-relaxed focus:outline-none"></textarea>
+        </div>
+
+        <button type="button" id="btnCopySummary" class="w-full py-4 rounded-2xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white font-extrabold text-base shadow-lg transition">
+          전체 내용 복사하기 (카톡 · 라인 · WhatsApp)
+        </button>
+
+        <p id="copyFeedback" class="hidden text-center text-sm font-bold rounded-xl py-2.5 px-3"></p>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5">
+        <button type="button" id="btnBackTo3" class="py-3.5 rounded-2xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-bold text-base transition">← 이전</button>
+        <button type="button" id="btnShareNative" class="py-3.5 rounded-2xl bg-[#FEE500] hover:bg-[#fdd800] text-[#191919] font-extrabold text-sm shadow transition">다른 앱으로 공유</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Span Editor Modal (Opens after tapping Start & End year, or editing a bar) -->
+  <div id="spanModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-sm rounded-2xl bg-white p-5 space-y-3.5 shadow-2xl">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <span id="smTopicBadge" class="inline-block px-2 py-0.5 rounded-md text-[11px] font-extrabold mb-1"></span>
+          <h3 id="smTitle" class="text-base font-extrabold text-slate-900">구간 내용 입력</h3>
+        </div>
+        <button type="button" id="btnCloseSpanModal" class="w-8 h-8 rounded-lg text-slate-400 hover:bg-slate-100 font-bold">✕</button>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5">
+        <div>
+          <label id="t_smStart" class="block text-[11px] font-bold text-slate-600 mb-1">시작 연도</label>
+          <input id="smStartYear" type="text" inputmode="numeric" maxlength="4" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-center text-base font-extrabold" />
+        </div>
+        <div>
+          <label id="t_smEnd" class="block text-[11px] font-bold text-slate-600 mb-1">끝 연도</label>
+          <input id="smEndYear" type="text" inputmode="numeric" maxlength="4" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-center text-base font-extrabold" />
+        </div>
+      </div>
+
+      <div>
+        <label id="t_smPlace" class="block text-[11px] font-bold text-slate-600 mb-1">지역 / 장소 (선택)</label>
+        <input id="smPlace" type="text" placeholder="예: 부산 동래구 / 도쿄" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-amber-500" />
+      </div>
+
+      <div>
+        <label id="t_smNote" class="block text-[11px] font-bold text-slate-600 mb-1">내용 (한 줄 메모)</label>
+        <textarea id="smNote" rows="2" placeholder="예: 온천동 아파트 거주 / 대기업 재직" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-amber-500"></textarea>
+      </div>
+
+      <div class="flex items-center justify-between gap-2 pt-1">
+        <button type="button" id="btnDeleteSpan" class="hidden px-3 py-2.5 rounded-xl border border-rose-200 bg-rose-50 text-rose-600 text-xs font-extrabold">삭제</button>
+        <div class="flex items-center gap-2 ml-auto">
+          <button type="button" id="btnCancelSpan" class="px-4 py-2.5 rounded-xl border border-slate-300 text-xs font-bold text-slate-700">취소</button>
+          <button type="button" id="btnSaveSpan" class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold">저장</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Read-Only Guide / Example Modal (4 Languages) -->
+  <div id="guideModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md max-h-[88vh] overflow-y-auto rounded-2xl bg-white p-5 space-y-4 shadow-2xl">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-extrabold">GUIDE</span>
+          <h3 id="t_guideTitle" class="text-base font-extrabold text-slate-900 mt-0.5">간단 작성 예시 (읽기 전용)</h3>
+        </div>
+        <button type="button" id="btnCloseGuide" class="w-8 h-8 rounded-lg text-slate-400 hover:bg-slate-100 font-bold">✕</button>
+      </div>
+
+      <div id="guideSteps" class="space-y-2 text-xs sm:text-sm text-slate-700 leading-relaxed"></div>
+
+      <div class="rounded-xl border border-slate-200 bg-slate-50 p-3 space-y-2">
+        <div id="t_guideMockHeader" class="text-[11px] font-extrabold text-slate-500">예시: 1974년생 · 「6. 거주·공간·운전」 탭 화면</div>
+        <div class="space-y-0.5 text-xs">
+          <div class="grid grid-cols-12 items-center px-2 py-1">
+            <span class="col-span-4 font-bold text-slate-700 tabular-nums">1993년 (19세)</span>
+            <div class="col-span-8 h-7 rounded-t-lg bg-emerald-200 border border-emerald-400 border-b-0 px-2 flex items-center font-bold text-emerald-950 truncate">부산 동래구 → 서울 마포구</div>
+          </div>
+          <div class="grid grid-cols-12 items-center px-2 py-1 -mt-1">
+            <span class="col-span-4 font-bold text-slate-700 tabular-nums">1994년 (20세)</span>
+            <div class="col-span-8 h-7 bg-emerald-200 border-x border-emerald-400 px-2 flex items-center text-[11px] text-emerald-900">│ 〃 (같은 구간)</div>
+          </div>
+          <div class="grid grid-cols-12 items-center px-2 py-1 -mt-1">
+            <span class="col-span-4 font-bold text-slate-700 tabular-nums">1995년 (21세)</span>
+            <div class="col-span-8 h-7 rounded-b-lg bg-emerald-200 border border-emerald-400 border-t-0 px-2 flex items-center text-[11px] text-emerald-900">└ 자취 (대학 시절)</div>
+          </div>
+          <div class="grid grid-cols-12 items-center px-2 py-1">
+            <span class="col-span-4 font-bold text-slate-500 tabular-nums">1996년 (22세)</span>
+            <div class="col-span-8 h-6 rounded border border-dashed border-slate-300 px-2 flex items-center text-[11px] text-slate-400">빈 해는 그냥 두셔도 됩니다</div>
+          </div>
+        </div>
+      </div>
+
+      <p id="t_guideSafeNote" class="text-[11px] text-slate-500 bg-amber-50 border border-amber-200 rounded-xl p-2.5">
+        ※ 이 화면은 보기 전용 예시이므로 현재 작성 중인 내용에는 영향을 주지 않습니다.
+      </p>
+
+      <button type="button" id="btnCloseGuideBottom" class="w-full py-3 rounded-xl bg-slate-900 text-white text-sm font-extrabold">확인</button>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-slate-900 text-white text-xs sm:text-sm font-bold shadow-xl opacity-0 pointer-events-none transition-opacity whitespace-nowrap"></div>
+
+  <!-- Confirm Reset Modal -->
+  <div id="resetModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-xs rounded-2xl bg-white p-5 space-y-4 shadow-2xl">
+      <h3 id="t_resetTitle" class="text-base font-extrabold text-slate-900">작성 내용을 지울까요?</h3>
+      <div class="grid grid-cols-2 gap-2">
+        <button type="button" id="btnCancelReset" class="py-2.5 rounded-xl border border-slate-300 text-sm font-bold text-slate-700">취소</button>
+        <button type="button" id="btnConfirmReset" class="py-2.5 rounded-xl bg-rose-600 text-sm font-extrabold text-white">초기화</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. Constants & 10 Topics (Each with distinct soft highlighter palette)
+    // =========================================================================
+    const CURRENT_YEAR = 2026;
+    const STORAGE_KEY = 'stype_client_intake_4lang_v3';
+
+    const TOPICS = [
+      { id: 't1', key: '1. 학업·학력·자격', bg: '#bae6fd', border: '#38bdf8', text: '#0c4a6e', dot: '#0284c7', soft: '#f0f9ff' },
+      { id: 't2', key: '2. 직업·재물·관재', bg: '#fde68a', border: '#f59e0b', text: '#78350f', dot: '#d97706', soft: '#fffbeb' },
+      { id: 't3', key: '3. 연애·결혼·출산', bg: '#fbcfe8', border: '#f472b6', text: '#831843', dot: '#db2777', soft: '#fdf2f8' },
+      { id: 't4', key: '4. 부모·형제·가족', bg: '#ddd6fe', border: '#a78bfa', text: '#4c1d95', dot: '#7c3aed', soft: '#f5f3ff' },
+      { id: 't5', key: '5. 건강·질병·사고', bg: '#fecdd3', border: '#fb7185', text: '#881337', dot: '#e11d48', soft: '#fff1f2' },
+      { id: 't6', key: '6. 거주·공간·운전', bg: '#a7f3d0', border: '#34d399', text: '#064e3b', dot: '#059669', soft: '#ecfdf5' },
+      { id: 't7', key: '7. 종교·신앙·가치관', bg: '#c7d2fe', border: '#818cf8', text: '#312e81', dot: '#4f46e5', soft: '#eef2ff' },
+      { id: 't8', key: '8. 대인관계·귀인·모임', bg: '#99f6e4', border: '#2dd4bf', text: '#134e4a', dot: '#0d9488', soft: '#f0fdfa' },
+      { id: 't9', key: '9. 취미·여가·생활습관', bg: '#d9f99d', border: '#a3e635', text: '#365314', dot: '#65a30d', soft: '#f7fee7' },
+      { id: 't10', key: '10. 해외·병역·특수이력', bg: '#fed7aa', border: '#fb923c', text: '#7c2d12', dot: '#ea580c', soft: '#fff7ed' }
+    ];
+
+    const I18N = {
+      ko: {
+        title: '사전 상담지',
+        guideBtn: '작성 예시',
+        resetBtn: '초기화',
+        steps: ['1. 기본', '2. 환경', '3. 연도표', '4. 전송'],
+        intro: '정확한 맞춤 상담 준비를 위한 질문지입니다. 아시는 내용만 편하게 적어 주세요.',
+        lblName: '성명 또는 호칭 *', phName: '예: 홍길동 (가명 가능)',
+        lblPhone: '연락처 / 전화번호 (선택)', phPhone: '예: 010-1234-5678 / +81-90-...',
+        lblGender: '성별 *', male: '남성', female: '여성', mtf: '남에서 여로', ftm: '여에서 남으로',
+        lblCal: '생년월일 기준', solar: '양력', lunar: '음력(평)', leap: '음력(윤)',
+        lblBirthDate: '생년월일 (숫자만 입력) *',
+        hintDate: '연도 4자리 → 월 2자리 → 일 2자리 순서로 자동 이동합니다. 출생연도에 맞춰 3단계 형광펜 연도표가 자동 생성됩니다.',
+        lblBirthTime: '태어난 시각 (24시)',
+        lblTimeAcc: '시각 정확도', exact: '정확함', approx: '대략 추정', unknown: '모름',
+        lblOrigin: '태어난 곳 (도시/국가)', phOrigin: '예: 부산 동래구 / Tokyo, Japan',
+        lblGrewUp: '성장한 곳 (주 성장지 · 도시/국가)', phGrewUp: '예: 경남 창원시 / Osaka, Japan',
+        lblCurrent: '현재 사는 곳 (도시/국가)', phCurrent: '예: 부산 수영구 / Seoul',
+        lblAddress: '현재 상세 주소 (선택)', phAddress: '예: 부산 수영구 ○○로 12, 101동 502호 (방위/자료 발송용)',
+        lblQ1: '가장 궁금한 질문 1 *', phQ1: '예: 내년 상반기 이직·사업 확장 시기가 적절한지 궁금합니다.',
+        lblQ2: '추가로 궁금한 질문 2 (선택)', phQ2: '예: 이사 방향, 건강, 연애·결혼, 재물 등',
+        next: '다음 단계 →', prev: '← 이전',
+        s2Title: '현재 생활 · 환경 체크 (선택)', s2Desc: '편하게 고르실 수 있는 항목만 선택해 주세요.',
+        lblMarital: '현재 혼인·연애 상태', lblWorkType: '현재 일 형태',
+        lblJob: '직종 / 전공 (선택)', phJob: '예: 요식업, 간호학, IT',
+        lblRadius: '일상 이동 반경 / 출장', lblDrive: '운전 여부',
+        lblDrink: '음주', lblSmoke: '흡연', lblRel: '현재 종교', lblGod: '신은 존재한다고 생각하시나요?',
+        lblFamilyNote: '부모님 · 가족 · 배우자 정보 (선택)', phFamilyNote: '예: 부친 별세(2021), 모친 생존(1950년생), 배우자(1984년생)',
+        tlTitle: '주제별 형광펜 연도표 (출생~2026)',
+        tlDesc: '위에서 주제를 고른 뒤 시작 연도 → 끝 연도를 두 번 누르면 형광펜처럼 한 줄로 칠해지고 입력창이 열립니다. (1년짜리는 같은 연도를 두 번 탭!)',
+        tlNoYearMsg: '1단계에서 출생연도(4자리)를 먼저 입력해 주세요.',
+        tlJumpBtn: '← 1단계로 이동',
+        tlSortAsc: '과거 → 현재', tlSortDesc: '현재 → 과거',
+        colYear: '연도 (나이)', colBar: '형광펜 구간 (눌러서 칠하기 · 수정)',
+        savedSpansTitle: '이 주제에 기록된 구간',
+        pendingMsg: (y) => `시작: ${y}년 선택됨 → 끝 연도를 눌러 주세요 (1년만 기록하려면 ${y}년 다시 탭)`,
+        cancel: '취소', save: '저장', del: '삭제', confirmReset: '초기화',
+        smTitleNew: '형광펜 구간 내용 입력', smTitleEdit: '형광펜 구간 수정',
+        smStart: '시작 연도', smEnd: '끝 연도', smPlace: '지역 / 장소 (선택)', smPlacePh: '예: 부산 동래구 / 도쿄',
+        smNote: '내용 (한 줄 메모)', smNotePh: '예: 온천동 거주 / 직장 근무 / 수술 등',
+        smNeedText: '장소나 내용 중 하나 이상을 입력해 주세요.',
+        ageLabel: (a) => a === 0 ? '출생(0세)' : `${a}세`,
+        yrSuffix: '년',
+        sameSpan: '같은 구간',
+        yearsCount: (n) => `${n}년`,
+        topicShort: {
+          t1: '학업·자격', t2: '직업·재물', t3: '연애·결혼', t4: '부모·가족', t5: '건강·사고',
+          t6: '거주·공간', t7: '종교·가치', t8: '대인·귀인', t9: '취미·습관', t10: '해외·전환'
+        },
+        topicHints: {
+          t1: '입학·졸업·유학·자격증 준비 기간을 칠해 보세요.',
+          t2: '직장 재직·창업·이직·큰 금전 변화나 관재를 칠해 보세요.',
+          t3: '연애·동거·결혼·별거/이혼·자녀 출산 시기를 칠해 보세요.',
+          t4: '부모님·형제·가정 환경 변화, 별세·부양 등을 기록하세요.',
+          t5: '수술·입원·교통사고·만성질환 기간을 칠해 보세요.',
+          t6: '어느 지역·집에서 몇 년 살았는지(이사·운전 포함) 칠해 보세요.',
+          t7: '종교 활동·신념 변화 시기를 칠해 보세요.',
+          t8: '오래 이어진 모임·귀인·동업·인연 변화를 기록하세요.',
+          t9: '운동·취미·음주/흡연 등 오래 유지한 습관을 기록하세요.',
+          t10: '해외 체류·군복무·성전환 등 인생의 특수 전환기를 기록하세요.'
+        },
+        guideTitle: '간단 작성 예시 (읽기 전용)',
+        guideSteps: [
+          '<strong>1단계:</strong> 기본 정보(성명·성별·생년월일·태어난곳/성장한곳/현재사는곳·궁금한 질문)를 적습니다.',
+          '<strong>2단계:</strong> 현재 생활·환경에서 편한 항목만 가볍게 고릅니다.',
+          '<strong>3단계:</strong> 주제를 고른 뒤 <strong>시작 연도 → 끝 연도</strong>를 두 번 누르면 형광펜으로 칠해지고 입력창이 열립니다. (1년만 적을 때는 같은 연도를 두 번 누르세요.)',
+          '<strong>4단계:</strong> 동의 체크 후 <strong>전체 내용 복사</strong>를 눌러 카톡·라인 등에 붙여 보내면 완료입니다.'
+        ],
+        guideMockHeader: '예시: 1974년생 · 「6. 거주·공간·운전」 탭 화면',
+        guideSafeNote: '※ 이 화면은 보기 전용 예시이므로 현재 작성 중인 내용에는 영향을 주지 않습니다.',
+        guideOk: '확인',
+        s4Title: '비밀 보장 안내 및 동의',
+        privacyHtml: '<p>• 입력하신 내용은 <strong>예약하신 상담 준비</strong> 외에 어떤 용도로도 사용하지 않습니다.</p><p>• 제3자에게 공유하거나 후기·콘텐츠 소재로 절대 사용하지 않습니다.</p><p>• 상담 종료 후 <strong>30일 이내(또는 요청 시 즉시)</strong> 안전하게 삭제합니다.</p>',
+        agreeTxt: '위 비밀 보장 및 개인정보 이용 안내를 확인했으며 동의합니다. *',
+        previewLbl: '보낼 내용 미리보기 (외국어 선택 시 한국어 항목명 자동 병기)',
+        copyBtn: '전체 내용 복사하기 (카톡 · 라인 · WhatsApp)',
+        shareBtn: '다른 앱으로 공유',
+        copyOk: '✅ 복사되었습니다! 카톡·라인 등 상담 메신저에 붙여 넣어 보내 주세요.',
+        copyFail: '⚠️ 자동 복사가 제한된 환경입니다. 위 칸을 길게 눌러 전체 선택 → 복사해 주세요.',
+        needNameDateQ: '이름, 생년월일, 가장 궁금한 질문 1을 입력해 주세요.',
+        needAgree: '비밀 보장 안내 동의 체크 후 복사해 주세요.',
+        resetTitle: '작성 내용을 지울까요?',
+        selectLabels: {
+          '미입력': '-', '미혼': '미혼', '연애 중': '연애 중', '동거 중': '동거 중',
+          '기혼(동거부부)': '기혼 (동거부부)', '기혼(주말부부·별거)': '기혼 (주말부부·별거)',
+          '이혼(돌싱)': '이혼', '재혼/삼혼': '재혼 / 삼혼', '사별': '사별',
+          '직장인(월급)': '직장인', '자영업·사업': '자영업 / 사업', '프리랜서': '프리랜서',
+          '학업·준비': '학생 / 준비 중', '휴식·가사': '휴식 / 가사',
+          '좁음(동네 중심)': '동네 중심 (좁음)', '시내 출퇴근': '시내권 출퇴근',
+          '광역·타지역 잦음': '타지역·지방 이동 잦음', '출장·해외 잦음': '출장·해외 이동 잦음',
+          '비운전(대중교통)': '운전 안 함', '가끔 운전': '가끔 운전', '매일 자가운전': '매일 운전', '장거리·운수직': '장거리·영업 운전',
+          '안 함': '안 함', '월 1~2회': '월 1~2회', '주 1~2회': '주 1~2회', '주 3회 이상': '주 3회 이상',
+          '비흡연': '비흡연', '흡연': '흡연', '금연 중': '금연 중',
+          '무교': '무교', '불교': '불교', '기독교': '기독교', '천주교': '천주교', '기타': '기타',
+          '있다': '있다', '없다': '없다', '모르겠다': '모르겠다'
+        }
+      },
+      en: {
+        title: 'Pre-Consultation Form',
+        guideBtn: 'Example',
+        resetBtn: 'Clear',
+        steps: ['1. Basic', '2. Life', '3. Years', '4. Send'],
+        intro: 'This form helps prepare your personalized consultation. Share only what you know.',
+        lblName: 'Name or Nickname *', phName: 'e.g. Alex Kim (nickname OK)',
+        lblPhone: 'Phone / WhatsApp (optional)', phPhone: 'e.g. +82-10-1234-5678 / +1-...', 
+        lblGender: 'Gender *', male: 'Male', female: 'Female', mtf: 'M → F', ftm: 'F → M',
+        lblCal: 'Calendar Type', solar: 'Solar', lunar: 'Lunar', leap: 'Leap Lunar',
+        lblBirthDate: 'Birth Date (numbers only) *',
+        hintDate: 'Auto-moves YYYY → MM → DD. Your birth year builds the highlighter timeline in Step 3.',
+        lblBirthTime: 'Birth Time (24h)',
+        lblTimeAcc: 'Time Accuracy', exact: 'Exact', approx: 'Approx.', unknown: 'Unknown',
+        lblOrigin: 'Birthplace (City / Country)', phOrigin: 'e.g. Busan, Korea / New York, USA',
+        lblGrewUp: 'Where You Grew Up (City / Country)', phGrewUp: 'e.g. Daegu, Korea / Chicago, USA',
+        lblCurrent: 'Current Residence (City / Country)', phCurrent: 'e.g. Seoul, Korea / London, UK',
+        lblAddress: 'Detailed Address (optional)', phAddress: 'e.g. Street, Apt, Postal Code',
+        lblQ1: 'Main Question 1 *', phQ1: 'e.g. Is next year good for a job change or business move?',
+        lblQ2: 'Additional Question 2 (optional)', phQ2: 'e.g. moving, health, relationship, finances',
+        next: 'Next →', prev: '← Back',
+        s2Title: 'Current Life & Environment (optional)', s2Desc: 'Select only what you feel comfortable sharing.',
+        lblMarital: 'Relationship / Marital Status', lblWorkType: 'Work Status',
+        lblJob: 'Field / Major (optional)', phJob: 'e.g. Design, Nursing, IT',
+        lblRadius: 'Daily Travel / Business Trips', lblDrive: 'Driving',
+        lblDrink: 'Alcohol', lblSmoke: 'Smoking', lblRel: 'Current Religion', lblGod: 'Do you believe God exists?',
+        lblFamilyNote: 'Parents / Family / Spouse (optional)', phFamilyNote: 'e.g. Father passed (2021), Mother alive (1950), Spouse (1984)',
+        tlTitle: 'Topic Highlighter Timeline (Birth–2026)',
+        tlDesc: 'Pick a topic, then tap Start Year → End Year to highlight a span in one strip and enter details. (Tap the same year twice for a single year.)',
+        tlNoYearMsg: 'Please enter your 4-digit birth year in Step 1 first.',
+        tlJumpBtn: '← Go to Step 1',
+        tlSortAsc: 'Oldest → Newest', tlSortDesc: 'Newest → Oldest',
+        colYear: 'Year (Age)', colBar: 'Highlighted Span (Tap to mark / edit)',
+        savedSpansTitle: 'Saved spans in this topic',
+        pendingMsg: (y) => `Start: ${y} selected → Tap end year (tap ${y} again for 1 year)`,
+        cancel: 'Cancel', save: 'Save', del: 'Delete', confirmReset: 'Clear',
+        smTitleNew: 'Add Highlighted Span', smTitleEdit: 'Edit Highlighted Span',
+        smStart: 'Start Year', smEnd: 'End Year', smPlace: 'Location / Place (optional)', smPlacePh: 'e.g. Busan / Tokyo',
+        smNote: 'Note (1 line)', smNotePh: 'e.g. Lived in Mapo / Worked at ABC Corp / Surgery',
+        smNeedText: 'Please enter a location or note.',
+        ageLabel: (a) => a === 0 ? 'Birth (0)' : `Age ${a}`,
+        yrSuffix: '',
+        sameSpan: 'same span',
+        yearsCount: (n) => `${n} yr${n > 1 ? 's' : ''}`,
+        topicShort: {
+          t1: 'Study', t2: 'Career/Money', t3: 'Love/Family+', t4: 'Parents', t5: 'Health',
+          t6: 'Residence', t7: 'Faith/Values', t8: 'People', t9: 'Hobbies', t10: 'Abroad/Shift'
+        },
+        topicHints: {
+          t1: 'Schooling, study abroad, exams, or licenses.',
+          t2: 'Jobs, business, income shifts, or legal issues.',
+          t3: 'Dating, marriage, separation, or childbirth.',
+          t4: 'Parents, siblings, or major family events.',
+          t5: 'Surgeries, hospital stays, accidents, or conditions.',
+          t6: 'Where you lived, moves, and driving habits.',
+          t7: 'Religion, spiritual practice, or belief shifts.',
+          t8: 'Key groups, mentors, partners, or social circles.',
+          t9: 'Sports, hobbies, alcohol/smoking habits.',
+          t10: 'Living abroad, military service, or major transitions.'
+        },
+        guideTitle: 'Quick Guide & Example (Read-Only)',
+        guideSteps: [
+          '<strong>Step 1:</strong> Fill in basic info (name, gender, birth date, birthplace / grew up / current, and questions).',
+          '<strong>Step 2:</strong> Choose any current life & environment options you like.',
+          '<strong>Step 3:</strong> Select a topic, then tap <strong>Start Year → End Year</strong> to highlight a range and add a note. (Double-tap one year for single-year events.)',
+          '<strong>Step 4:</strong> Check consent and tap <strong>Copy All</strong>, then paste into KakaoTalk, LINE, or WhatsApp.'
+        ],
+        guideMockHeader: 'Example: Born 1974 · Residence Tab',
+        guideSafeNote: '※ This is a read-only example and will not change your entries.',
+        guideOk: 'Got it',
+        s4Title: 'Confidentiality & Consent',
+        privacyHtml: '<p>• Your answers are used <strong>solely to prepare your consultation</strong>.</p><p>• Never shared with third parties or used as reviews or content.</p><p>• Deleted within <strong>30 days after your session</strong> (or immediately upon request).</p>',
+        agreeTxt: 'I have read and agree to the confidentiality policy above. *',
+        previewLbl: 'Message Preview (Korean labels added automatically for your counselor)',
+        copyBtn: 'Copy All (KakaoTalk · LINE · WhatsApp)',
+        shareBtn: 'Share via App',
+        copyOk: '✅ Copied! Paste it into KakaoTalk, LINE, or WhatsApp to send.',
+        copyFail: '⚠️ Auto-copy is blocked here. Please long-press the box, select all, and copy.',
+        needNameDateQ: 'Please enter your name, birth date, and Main Question 1.',
+        needAgree: 'Please check the confidentiality consent box first.',
+        resetTitle: 'Clear all entries?',
+        selectLabels: {
+          '미입력': '-', '미혼': 'Single', '연애 중': 'Dating', '동거 중': 'Living together',
+          '기혼(동거부부)': 'Married (living together)', '기혼(주말부부·별거)': 'Married (living apart)',
+          '이혼(돌싱)': 'Divorced', '재혼/삼혼': 'Remarried', '사별': 'Widowed',
+          '직장인(월급)': 'Employee', '자영업·사업': 'Self-employed / Business', '프리랜서': 'Freelancer',
+          '학업·준비': 'Student / Preparing', '휴식·가사': 'Rest / Homemaker',
+          '좁음(동네 중심)': 'Local neighborhood', '시내 출퇴근': 'Within city',
+          '광역·타지역 잦음': 'Frequent inter-city travel', '출장·해외 잦음': 'Frequent business / global trips',
+          '비운전(대중교통)': 'Do not drive', '가끔 운전': 'Drive occasionally', '매일 자가운전': 'Drive daily', '장거리·운수직': 'Long-distance / commercial',
+          '안 함': 'None', '월 1~2회': '1–2x/month', '주 1~2회': '1–2x/week', '주 3회 이상': '3+x/week',
+          '비흡연': 'Non-smoker', '흡연': 'Smoker', '금연 중': 'Quitting',
+          '무교': 'None', '불교': 'Buddhism', '기독교': 'Christianity', '천주교': 'Catholicism', '기타': 'Other',
+          '있다': 'Yes', '없다': 'No', '모르겠다': 'Not sure'
+        }
+      },
+      ja: {
+        title: '事前相談シート',
+        guideBtn: '記入例',
+        resetBtn: 'リセット',
+        steps: ['1. 基本', '2. 環境', '3. 年表', '4. 送信'],
+        intro: '正確な相談準備のためのシートです。分かる範囲でご記入ください。',
+        lblName: 'お名前・ニックネーム *', phName: '例：山田太郎（仮名可）',
+        lblPhone: '電話番号 / 連絡先（任意）', phPhone: '例：090-1234-5678 / +81-...',
+        lblGender: '性別 *', male: '男性', female: '女性', mtf: '男性→女性', ftm: '女性→男性',
+        lblCal: '生年月日の基準', solar: '陽暦(新暦)', lunar: '陰暦(平月)', leap: '陰暦(閏月)',
+        lblBirthDate: '生年月日（数字のみ）*',
+        hintDate: '年4桁→月2桁→日2桁へ自動移動し、ステップ3の年表が自動生成されます。',
+        lblBirthTime: '出生時刻 (24時間)',
+        lblTimeAcc: '時刻の正確さ', exact: '正確', approx: 'おおよそ', unknown: '不明',
+        lblOrigin: '出生地（都市・国）', phOrigin: '例：東京都 / Busan, Korea',
+        lblGrewUp: '育った場所（都市・国）', phGrewUp: '例：神奈川県 / Busan, Korea',
+        lblCurrent: '現住所（都市・国）', phCurrent: '例：大阪府 / Seoul',
+        lblAddress: '詳細住所（任意）', phAddress: '例：〒000-0000 都道府県・市区町村・番地',
+        lblQ1: '一番聞きたい質問 1 *', phQ1: '例：来年上半期の転職や開業の時期が知りたいです。',
+        lblQ2: '追加の質問 2（任意）', phQ2: '例：引っ越し方角、健康、恋愛・結婚、金運など',
+        next: '次へ →', prev: '← 戻る',
+        s2Title: '現在の生活・環境（任意）', s2Desc: '差し支えない項目のみお選びください。',
+        lblMarital: '現在の婚姻・交際状況', lblWorkType: '現在のお仕事形態',
+        lblJob: '職種・専攻（任意）', phJob: '例：飲食業、看護、IT',
+        lblRadius: '行動範囲・出張', lblDrive: '運転の有無',
+        lblDrink: '飲酒', lblSmoke: '喫煙', lblRel: '現在の宗教', lblGod: '神は存在すると思いますか？',
+        lblFamilyNote: 'ご両親・ご家族・配偶者（任意）', phFamilyNote: '例：父他界(2021)、母健在(1950年生)、配偶者(1984年生)',
+        tlTitle: 'テーマ別マーカー年表（出生〜2026年）',
+        tlDesc: 'テーマを選び、開始年→終了年を2回タップするとマーカーが引かれて入力画面が開きます（1年のみは同じ年を2回タップ）。',
+        tlNoYearMsg: 'ステップ1で出生年（西暦4桁）をご入力ください。',
+        tlJumpBtn: '← ステップ1へ戻る',
+        tlSortAsc: '過去 → 現在', tlSortDesc: '現在 → 過去',
+        colYear: '年（年齢）', colBar: 'マーカー区間（タップで記入・編集）',
+        savedSpansTitle: 'このテーマの記録区間',
+        pendingMsg: (y) => `開始：${y}年を選択中 → 終了年をタップ（1年のみは${y}年をもう一度タップ）`,
+        cancel: 'キャンセル', save: '保存', del: '削除', confirmReset: '消去',
+        smTitleNew: '区間の内容を入力', smTitleEdit: '区間の内容を編集',
+        smStart: '開始年', smEnd: '終了年', smPlace: '地域・場所（任意）', smPlacePh: '例：大阪 → 東京',
+        smNote: '内容（一言メモ）', smNotePh: '例：マンション居住・会社員・手術など',
+        smNeedText: '場所か内容のいずれかをご入力ください。',
+        ageLabel: (a) => a === 0 ? '出生(0歳)' : `${a}歳`,
+        yrSuffix: '年',
+        sameSpan: '同じ区間',
+        yearsCount: (n) => `${n}年`,
+        topicShort: {
+          t1: '学業・資格', t2: '仕事・金運', t3: '恋愛・結婚', t4: '親・家族', t5: '健康・事故',
+          t6: '居住・空間', t7: '宗教・価値', t8: '対人・縁', t9: '趣味・習慣', t10: '海外・転機'
+        },
+        topicHints: {
+          t1: '入学・卒業・留学・資格準備の期間。',
+          t2: '就職・起業・転職・金銭変化の期間。',
+          t3: '交際・同棲・結婚・出産・離婚の時期。',
+          t4: 'ご両親・ご家族・家庭環境の変化。',
+          t5: '手術・入院・事故・持病の期間。',
+          t6: 'どこに何年住んだか（引越・運転含む）。',
+          t7: '宗教活動や価値観の変化。',
+          t8: '長く続いた集まり・恩人・対人関係。',
+          t9: '運動・趣味・飲酒/喫煙などの習慣。',
+          t10: '海外滞在・兵役・性別移行などの転機。'
+        },
+        guideTitle: '記入例・ガイド（閲覧専用）',
+        guideSteps: [
+          '<strong>ステップ1：</strong>基本情報（名前・性別・生年月日・出生地/育った場所/現住所・質問）を入力します。',
+          '<strong>ステップ2：</strong>現在の生活・環境で該当する項目を選びます。',
+          '<strong>ステップ3：</strong>テーマを選び<strong>開始年 → 終了年</strong>を2回タップするとマーカーが引かれます（1年のみは同じ年を2回タップ）。',
+          '<strong>ステップ4：</strong>同意にチェックし<strong>すべてコピー</strong>を押してLINE等にお送りください。'
+        ],
+        guideMockHeader: '例：1974年生・「6. 居住・空間」タブ',
+        guideSafeNote: '※ 閲覧専用の例です。入力中の内容は変わりません。',
+        guideOk: '閉じる',
+        s4Title: '守秘義務のご案内と同意',
+        privacyHtml: '<p>• ご入力内容は<strong>ご予約の相談準備</strong>以外には一切使用しません。</p><p>• 第三者への共有や体験談・SNS掲載は絶対にいたしません。</p><p>• 相談終了後<strong>30日以内（またはご希望時に即時）</strong>に削除します。</p>',
+        agreeTxt: '上記の守秘義務および個人情報取り扱いに同意します。*',
+        previewLbl: '送信内容プレビュー（韓国語ラベル自動併記）',
+        copyBtn: '内容をすべてコピー（LINE · KakaoTalk · WhatsApp）',
+        shareBtn: '他のアプリで共有',
+        copyOk: '✅ コピーしました！LINEやカカオトーク等に貼り付けてお送りください。',
+        copyFail: '⚠️ 自動コピーできませんでした。上の枠を長押ししてコピーしてください。',
+        needNameDateQ: 'お名前・生年月日・質問1をご入力ください。',
+        needAgree: '守秘義務の同意チェックを入れてください。',
+        resetTitle: '入力内容を消去しますか？',
+        selectLabels: {
+          '미입력': '-', '미혼': '未婚', '연애 중': '交際中', '동거 중': '同棲中',
+          '기혼(동거부부)': '既婚（同居）', '기혼(주말부부·별거)': '既婚（別居・週末婚）',
+          '이혼(돌싱)': '離婚', '재혼/삼혼': '再婚', '사별': '死別',
+          '직장인(월급)': '会社員', '자영업·사업': '自営業・経営', '프리랜서': 'フリーランス',
+          '학업·준비': '学生・準備中', '휴식·가사': '休養・家事',
+          '좁음(동네 중심)': '近所中心（狭い）', '시내 출퇴근': '市内通勤',
+          '광역·타지역 잦음': '地方移動が多い', '출장·해외 잦음': '出張・海外が多い',
+          '비운전(대중교통)': '運転しない', '가끔 운전': '時々運転', '매일 자가운전': '毎日運転', '장거리·운수직': '長距離・運輸',
+          '안 함': '飲まない', '월 1~2회': '月1~2回', '주 1~2회': '週1~2回', '주 3회 이상': '週3回以上',
+          '비흡연': '非喫煙', '흡연': '喫煙', '금연 중': '禁煙中',
+          '무교': '無宗教', '불교': '仏教', '기독교': 'キリスト教', '천주교': 'カトリック', '기타': 'その他',
+          '있다': 'いる', '없다': 'いない', '모르겠다': 'わからない'
+        }
+      },
+      zh: {
+        title: '咨询前问卷',
+        guideBtn: '填写示例',
+        resetBtn: '清空',
+        steps: ['1. 基本', '2. 环境', '3. 年表', '4. 发送'],
+        intro: '本问卷用于提前准备您的专属咨询，只需填写您了解的内容即可。',
+        lblName: '姓名或称呼 *', phName: '例：张伟（可用昵称）',
+        lblPhone: '电话 / 联系方式（选填）', phPhone: '例：138-0000-0000 / +86-...',
+        lblGender: '性别 *', male: '男', female: '女', mtf: '男→女', ftm: '女→男',
+        lblCal: '出生日期类型', solar: '阳历(公历)', lunar: '农历(平月)', leap: '农历(闰月)',
+        lblBirthDate: '出生日期（仅填数字）*',
+        hintDate: '输完4位年份自动跳转至月、日，并生成第3步的荧光笔年表。',
+        lblBirthTime: '出生时间 (24小时)',
+        lblTimeAcc: '时间准确度', exact: '准确', approx: '大概', unknown: '不清楚',
+        lblOrigin: '出生地（城市/国家）', phOrigin: '例：上海 / Busan, Korea',
+        lblGrewUp: '成长地（城市/国家）', phGrewUp: '例：杭州 / Busan, Korea',
+        lblCurrent: '现居地（城市/国家）', phCurrent: '例：北京 / Seoul',
+        lblAddress: '详细地址（选填）', phAddress: '例：省/市/区/街道/门牌号',
+        lblQ1: '最想咨询的问题 1 *', phQ1: '例：明年上半年换工作或扩展生意是否合适？',
+        lblQ2: '其他想问的问题 2（选填）', phQ2: '例：搬家方向、健康、感情婚姻、财运等',
+        next: '下一步 →', prev: '← 上一步',
+        s2Title: '目前生活与环境（选填）', s2Desc: '仅选择您方便提供的项目即可。',
+        lblMarital: '目前感情/婚姻状态', lblWorkType: '目前工作类型',
+        lblJob: '行业 / 专业（选填）', phJob: '例：餐饮、护理、IT',
+        lblRadius: '日常活动范围 / 出差', lblDrive: '是否开车',
+        lblDrink: '饮酒', lblSmoke: '吸烟', lblRel: '目前宗教信仰', lblGod: '您认为神存在吗？',
+        lblFamilyNote: '父母 / 家人 / 配偶信息（选填）', phFamilyNote: '例：父亲已故(2021)，母亲健在(1950年生)，配偶(1984年生)',
+        tlTitle: '分主题荧光笔年表（出生~2026）',
+        tlDesc: '选择主题后，点击开始年份→结束年份即可涂亮一段连续区间并填写内容（单年事件双击同一年即可）。',
+        tlNoYearMsg: '请先在第1步输入4位出生年份。',
+        tlJumpBtn: '← 返回第1步',
+        tlSortAsc: '过去 → 现在', tlSortDesc: '现在 → 过去',
+        colYear: '年份（年龄）', colBar: '荧光笔区间（点击标记 / 编辑）',
+        savedSpansTitle: '本主题已记录区间',
+        pendingMsg: (y) => `已选开始：${y}年 → 请点结束年份（仅记录1年请再点一次${y}年）`,
+        cancel: '取消', save: '保存', del: '删除', confirmReset: '清空',
+        smTitleNew: '填写区间内容', smTitleEdit: '编辑区间内容',
+        smStart: '开始年份', smEnd: '结束年份', smPlace: '地区 / 地点（选填）', smPlacePh: '例：上海 → 北京',
+        smNote: '内容（一句话）', smNotePh: '例：居住某小区 / 就职某公司 / 手术',
+        smNeedText: '请至少填写地点或内容。',
+        ageLabel: (a) => a === 0 ? '出生(0岁)' : `${a}岁`,
+        yrSuffix: '年',
+        sameSpan: '同一区间',
+        yearsCount: (n) => `${n}年`,
+        topicShort: {
+          t1: '学业·证书', t2: '工作·财运', t3: '恋爱·婚姻', t4: '父母·家庭', t5: '健康·意外',
+          t6: '居住·空间', t7: '信仰·价值', t8: '人际·贵人', t9: '兴趣·习惯', t10: '海外·转折'
+        },
+        topicHints: {
+          t1: '入学、毕业、留学或考证准备期间。',
+          t2: '工作、创业、跳槽、财运波动期间。',
+          t3: '恋爱、同居、结婚、生育或离异时期。',
+          t4: '父母、兄弟姐妹及家庭重大变化。',
+          t5: '手术、住院、意外或慢性病期间。',
+          t6: '居住地变化、搬家与开车习惯。',
+          t7: '宗教信仰或价值观变化。',
+          t8: '长期社交圈、贵人或合作关系。',
+          t9: '运动、兴趣、饮酒/吸烟等习惯。',
+          t10: '海外居住、服役或重大人生转变。'
+        },
+        guideTitle: '填写示例与说明（只读）',
+        guideSteps: [
+          '<strong>第1步：</strong>填写基本信息（姓名、性别、出生日期、出生地/成长地/现居地与问题）。',
+          '<strong>第2步：</strong>选择方便提供的当前生活与环境选项。',
+          '<strong>第3步：</strong>选择主题后，点击<strong>开始年份 → 结束年份</strong>即可用荧光笔标出区间（单年双击同一年）。',
+          '<strong>第4步：</strong>勾选同意并点击<strong>一键复制</strong>，粘贴至微信/LINE/KakaoTalk发送。'
+        ],
+        guideMockHeader: '示例：1974年生 · 「6. 居住·空间」标签',
+        guideSafeNote: '※ 仅供查看，不会影响您正在填写的内容。',
+        guideOk: '知道了',
+        s4Title: '保密说明与同意',
+        privacyHtml: '<p>• 您填写的内容<strong>仅用于准备本次预约咨询</strong>。</p><p>• 绝不向第三方泄露，也不会用于案例或内容发布。</p><p>• 咨询结束后<strong>30天内（或按要求立即）</strong>彻底删除。</p>',
+        agreeTxt: '我已阅读并同意上述保密与隐私说明。*',
+        previewLbl: '发送内容预览（自动附带韩语标签，方便咨询师阅读）',
+        copyBtn: '一键复制全部内容（微信 · KakaoTalk · LINE · WhatsApp）',
+        shareBtn: '其他应用分享',
+        copyOk: '✅ 已复制！请粘贴到微信、KakaoTalk、LINE等聊天框发送。',
+        copyFail: '⚠️ 自动复制受限，请长按上方文本框全选并复制。',
+        needNameDateQ: '请填写姓名、出生日期和最想咨询的问题 1。',
+        needAgree: '请先勾选保密说明同意框。',
+        resetTitle: '确定清空所有内容吗？',
+        selectLabels: {
+          '미입력': '-', '미혼': '未婚', '연애 중': '恋爱中', '동거 중': '同居',
+          '기혼(동거부부)': '已婚（同住）', '기혼(주말부부·별거)': '已婚（分居/周末夫妻）',
+          '이혼(돌싱)': '离异', '재혼/삼혼': '再婚', '사별': '丧偶',
+          '직장인(월급)': '上班族', '자영업·사업': '自营/创业', '프리랜서': '自由职业',
+          '학업·준비': '学生/备考', '휴식·가사': '休息/全职家庭',
+          '좁음(동네 중심)': '社区周边（窄）', '시내 출퇴근': '市内通勤',
+          '광역·타지역 잦음': '常跨城往返', '출장·해외 잦음': '常出差/出国',
+          '비운전(대중교통)': '不开车', '가끔 운전': '偶尔开车', '매일 자가운전': '每天开车', '장거리·운수직': '长途/运输',
+          '안 함': '不喝', '월 1~2회': '每月1~2次', '주 1~2회': '每周1~2次', '주 3회 이상': '每周3次以上',
+          '비흡연': '不吸烟', '흡연': '吸烟', '금연 중': '戒烟中',
+          '무교': '无宗教', '불교': '佛教', '기독교': '基督教', '천주교': '天主教', '기타': '其他',
+          '있다': '存在', '없다': '不存在', '모르겠다': '不确定'
+        }
+      }
+    };
+
+    // =========================================================================
+    // 2. App State
+    // =========================================================================
+    let lang = 'ko';
+    let currentStep = 1;
+    let activeTopicId = 't6'; // Default to 거주·공간·운전 for immediate spatial clarity
+    let tlSortAsc = true;
+    let pendingStartYear = null;
+    // topicSpans: { t1: [{ id, start, end, place, note }], ... }
+    let topicSpans = {};
+    let editingSpan = null; // { topicId, id }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('opacity-0');
+      t.classList.add('opacity-100');
+      clearTimeout(window.__ctTimer);
+      window.__ctTimer = setTimeout(() => {
+        t.classList.remove('opacity-100');
+        t.classList.add('opacity-0');
+      }, 2400);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function getBirthYear() {
+      const raw = document.getElementById('fYear').value.trim();
+      const y = parseInt(raw, 10);
+      if (!/^\d{4}$/.test(raw) || isNaN(y) || y < 1900 || y > CURRENT_YEAR) return null;
+      return y;
+    }
+
+    function getTopic(id) {
+      return TOPICS.find(t => t.id === id) || TOPICS[0];
+    }
+
+    function getSpans(topicId) {
+      if (!Array.isArray(topicSpans[topicId])) topicSpans[topicId] = [];
+      return topicSpans[topicId];
+    }
+
+    function getRadioVal(name) {
+      const el = document.querySelector(`input[name="${name}"]:checked`);
+      return el ? el.value : '';
+    }
+
+    // =========================================================================
+    // 3. Language Application
+    // =========================================================================
+    function applyLanguage(newLang) {
+      lang = newLang;
+      const d = I18N[lang];
+      document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+      document.getElementById('t_title').textContent = d.title;
+      document.getElementById('btnOpenGuide').textContent = d.guideBtn;
+      document.getElementById('btnGuideStep3').textContent = d.guideBtn;
+      document.getElementById('btnReset').textContent = d.resetBtn;
+      [1, 2, 3, 4].forEach(i => document.getElementById(`stepBtn${i}`).textContent = d.steps[i - 1]);
+      document.getElementById('t_intro').textContent = d.intro;
+      document.getElementById('t_lblName').textContent = d.lblName;
+      document.getElementById('fName').placeholder = d.phName;
+      document.getElementById('t_lblPhone').textContent = d.lblPhone;
+      document.getElementById('fPhone').placeholder = d.phPhone;
+      document.getElementById('t_lblGender').textContent = d.lblGender;
+      document.getElementById('t_optMale').textContent = d.male;
+      document.getElementById('t_optFemale').textContent = d.female;
+      document.getElementById('t_optMtf').textContent = d.mtf;
+      document.getElementById('t_optFtm').textContent = d.ftm;
+      document.getElementById('t_lblCal').textContent = d.lblCal;
+      document.getElementById('t_optSolar').textContent = d.solar;
+      document.getElementById('t_optLunar').textContent = d.lunar;
+      document.getElementById('t_optLeap').textContent = d.leap;
+      document.getElementById('t_lblBirthDate').textContent = d.lblBirthDate;
+      document.getElementById('t_hintDate').textContent = d.hintDate;
+      document.getElementById('t_lblBirthTime').textContent = d.lblBirthTime;
+      document.getElementById('t_lblTimeAcc').textContent = d.lblTimeAcc;
+      document.getElementById('t_optExact').textContent = d.exact;
+      document.getElementById('t_optApprox').textContent = d.approx;
+      document.getElementById('t_optUnknown').textContent = d.unknown;
+      document.getElementById('t_lblOrigin').textContent = d.lblOrigin;
+      document.getElementById('fOrigin').placeholder = d.phOrigin;
+      document.getElementById('t_lblGrewUp').textContent = d.lblGrewUp;
+      document.getElementById('fGrewUp').placeholder = d.phGrewUp;
+      document.getElementById('t_lblCurrent').textContent = d.lblCurrent;
+      document.getElementById('fCurrent').placeholder = d.phCurrent;
+      document.getElementById('t_lblAddress').textContent = d.lblAddress;
+      document.getElementById('fAddress').placeholder = d.phAddress;
+      document.getElementById('t_lblQ1').textContent = d.lblQ1;
+      document.getElementById('fQ1').placeholder = d.phQ1;
+      document.getElementById('t_lblQ2').textContent = d.lblQ2;
+      document.getElementById('fQ2').placeholder = d.phQ2;
+      document.getElementById('btnToStep2').textContent = d.next;
+      document.getElementById('btnToStep3').textContent = d.next;
+      document.getElementById('btnToStep4').textContent = d.next;
+      document.getElementById('btnBackTo1').textContent = d.prev;
+      document.getElementById('btnBackTo2').textContent = d.prev;
+      document.getElementById('btnBackTo3').textContent = d.prev;
+      document.getElementById('t_s2Title').textContent = d.s2Title;
+      document.getElementById('t_s2Desc').textContent = d.s2Desc;
+      document.getElementById('t_lblMarital').textContent = d.lblMarital;
+      document.getElementById('t_lblWorkType').textContent = d.lblWorkType;
+      document.getElementById('t_lblJob').textContent = d.lblJob;
+      document.getElementById('fJob').placeholder = d.phJob;
+      document.getElementById('t_lblRadius').textContent = d.lblRadius;
+      document.getElementById('t_lblDrive').textContent = d.lblDrive;
+      document.getElementById('t_lblDrink').textContent = d.lblDrink;
+      document.getElementById('t_lblSmoke').textContent = d.lblSmoke;
+      document.getElementById('t_lblRel').textContent = d.lblRel;
+      document.getElementById('t_lblGod').textContent = d.lblGod;
+      document.getElementById('t_lblFamilyNote').textContent = d.lblFamilyNote;
+      document.getElementById('fFamilyNote').placeholder = d.phFamilyNote;
+      document.getElementById('t_tlTitle').textContent = d.tlTitle;
+      document.getElementById('t_tlDesc').textContent = d.tlDesc;
+      document.getElementById('t_tlNoYearMsg').textContent = d.tlNoYearMsg;
+      document.getElementById('btnJumpToStep1').textContent = d.tlJumpBtn;
+      document.getElementById('t_colYear').textContent = d.colYear;
+      document.getElementById('t_colBar').textContent = d.colBar;
+      document.getElementById('t_savedSpansTitle').textContent = d.savedSpansTitle;
+      document.getElementById('btnCancelPending').textContent = d.cancel;
+      document.getElementById('t_smStart').textContent = d.smStart;
+      document.getElementById('t_smEnd').textContent = d.smEnd;
+      document.getElementById('t_smPlace').textContent = d.smPlace;
+      document.getElementById('smPlace').placeholder = d.smPlacePh;
+      document.getElementById('t_smNote').textContent = d.smNote;
+      document.getElementById('smNote').placeholder = d.smNotePh;
+      document.getElementById('btnCancelSpan').textContent = d.cancel;
+      document.getElementById('btnSaveSpan').textContent = d.save;
+      document.getElementById('btnDeleteSpan').textContent = d.del;
+      document.getElementById('t_guideTitle').textContent = d.guideTitle;
+      document.getElementById('guideSteps').innerHTML = d.guideSteps.map(s => `<p class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">${s}</p>`).join('');
+      document.getElementById('t_guideMockHeader').textContent = d.guideMockHeader;
+      document.getElementById('t_guideSafeNote').textContent = d.guideSafeNote;
+      document.getElementById('btnCloseGuideBottom').textContent = d.guideOk;
+      document.getElementById('t_s4Title').textContent = d.s4Title;
+      document.getElementById('t_privacyBox').innerHTML = d.privacyHtml;
+      document.getElementById('t_agreeTxt').textContent = d.agreeTxt;
+      document.getElementById('t_previewLbl').textContent = d.previewLbl;
+      document.getElementById('btnCopySummary').textContent = d.copyBtn;
+      document.getElementById('btnShareNative').textContent = d.shareBtn;
+      document.getElementById('t_resetTitle').textContent = d.resetTitle;
+      document.getElementById('btnCancelReset').textContent = d.cancel;
+      document.getElementById('btnConfirmReset').textContent = d.confirmReset;
+
+      ['fMarital','fWorkType','fRadius','fDrive','fDrink','fSmoke','fRel','fGod'].forEach(id => {
+        const sel = document.getElementById(id);
+        Array.from(sel.options).forEach(opt => {
+          opt.textContent = d.selectLabels[opt.value] || opt.value;
+        });
+      });
+
+      renderStep3();
+      updateSummaryPreview();
+      saveDraft();
+    }
+
+    function goStep(step) {
+      currentStep = step;
+      pendingStartYear = null;
+      [1, 2, 3, 4].forEach(s => {
+        document.getElementById(`step${s}`).classList.toggle('hidden', s !== step);
+        const btn = document.getElementById(`stepBtn${s}`);
+        btn.classList.toggle('active', s === step);
+        btn.classList.toggle('done', s < step);
+      });
+      if (step === 3) renderStep3();
+      if (step === 4) updateSummaryPreview();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // 4. Step 3: 10 Topic Tabs + 2-Tap Highlighter Table
+    // =========================================================================
+    function renderTopicTabs() {
+      const d = I18N[lang];
+      const box = document.getElementById('topicTabs');
+      box.innerHTML = TOPICS.map((tp, idx) => {
+        const active = tp.id === activeTopicId;
+        const cnt = getSpans(tp.id).length;
+        const label = d.topicShort[tp.id] || tp.key;
+        return `
+          <button type="button" data-topic="${tp.id}"
+            style="${active ? `background:${tp.bg};border-color:${tp.border};color:${tp.text};` : ''}"
+            class="px-2 py-2 rounded-xl border ${active ? 'font-extrabold shadow-sm' : 'border-slate-200 bg-slate-50 text-slate-700 font-semibold'} text-[11px] flex items-center justify-between gap-1 transition">
+            <span class="flex items-center gap-1 min-w-0">
+              <span style="background:${tp.dot};" class="w-2 h-2 rounded-full shrink-0"></span>
+              <span class="truncate">${idx + 1}. ${escapeHtml(label)}</span>
+            </span>
+            ${cnt > 0 ? `<span class="px-1.5 rounded-full bg-white/80 text-[10px] font-extrabold text-slate-800 shrink-0">${cnt}</span>` : ''}
+          </button>
+        `;
+      }).join('');
+
+      box.querySelectorAll('[data-topic]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeTopicId = btn.dataset.topic;
+          pendingStartYear = null;
+          renderStep3();
+        });
+      });
+    }
+
+    function renderStep3() {
+      const d = I18N[lang];
+      const by = getBirthYear();
+      const noYearBox = document.getElementById('tlNoYearBox');
+      const controls = document.getElementById('tlControls');
+      const tableWrap = document.getElementById('yearTableWrap');
+      const sumWrap = document.getElementById('topicSpanSummary');
+
+      if (!by) {
+        noYearBox.classList.remove('hidden');
+        controls.classList.add('hidden');
+        tableWrap.classList.add('hidden');
+        sumWrap.classList.add('hidden');
+        return;
+      }
+
+      noYearBox.classList.add('hidden');
+      controls.classList.remove('hidden');
+      tableWrap.classList.remove('hidden');
+
+      renderTopicTabs();
+
+      const tp = getTopic(activeTopicId);
+      const spans = [...getSpans(activeTopicId)].sort((a, b) => a.start - b.start);
+
+      const bar = document.getElementById('activeTopicBar');
+      bar.style.backgroundColor = tp.soft;
+      bar.style.borderColor = tp.border;
+      document.getElementById('activeTopicDot').style.backgroundColor = tp.dot;
+      document.getElementById('activeTopicName').textContent = `${TOPICS.indexOf(tp) + 1}. ${d.topicShort[tp.id]}`;
+      document.getElementById('activeTopicCount').textContent = `(${spans.length})`;
+      document.getElementById('activeTopicHint').textContent = d.topicHints[tp.id];
+      document.getElementById('btnTlSort').textContent = tlSortAsc ? d.tlSortAsc : d.tlSortDesc;
+
+      const pBanner = document.getElementById('pendingBanner');
+      if (pendingStartYear !== null) {
+        pBanner.classList.remove('hidden');
+        document.getElementById('pendingText').textContent = d.pendingMsg(pendingStartYear);
+      } else {
+        pBanner.classList.add('hidden');
+      }
+
+      // Build years array
+      const years = [];
+      for (let yr = by; yr <= CURRENT_YEAR; yr++) years.push(yr);
+      if (!tlSortAsc) years.reverse();
+
+      const body = document.getElementById('yearTableBody');
+      body.innerHTML = years.map(yr => {
+        const age = yr - by;
+        const matched = spans.filter(sp => yr >= sp.start && yr <= sp.end);
+        const primary = matched[0] || null;
+        const isPending = pendingStartYear === yr;
+
+        let cellHtml = '';
+        if (primary) {
+          const isTopEdge = tlSortAsc ? (yr === primary.start) : (yr === primary.end);
+          const isBotEdge = tlSortAsc ? (yr === primary.end) : (yr === primary.start);
+          const isSingle = primary.start === primary.end;
+          const rad = isSingle ? 'rounded-lg' : (isTopEdge ? 'rounded-t-lg' : (isBotEdge ? 'rounded-b-lg' : 'rounded-none'));
+          const bTop = isSingle || isTopEdge ? `border-top:1.5px solid ${tp.border};` : '';
+          const bBot = isSingle || isBotEdge ? `border-bottom:1.5px solid ${tp.border};` : '';
+          const extraCnt = matched.length > 1 ? ` (+${matched.length - 1})` : '';
+          const labelTxt = [primary.place, primary.note].filter(Boolean).join(' · ') || `${primary.start}~${primary.end}`;
+
+          cellHtml = `
+            <button type="button" data-span-id="${primary.id}" data-yr="${yr}"
+              style="background:${tp.bg};color:${tp.text};border-left:1.5px solid ${tp.border};border-right:1.5px solid ${tp.border};${bTop}${bBot}"
+              class="w-full h-8 px-2.5 flex items-center justify-between gap-1 text-left ${rad} text-xs transition hover:brightness-95">
+              <span class="truncate ${isTopEdge ? 'font-extrabold' : 'font-medium opacity-75'}">
+                ${isTopEdge ? escapeHtml(labelTxt) + extraCnt : (isBotEdge ? `└ ${primary.start}~${primary.end}` : `│ ${d.sameSpan}`)}
+              </span>
+              ${isTopEdge ? `<span class="text-[10px] font-bold opacity-75 shrink-0">${d.yearsCount(primary.end - primary.start + 1)}</span>` : ''}
+            </button>
+          `;
+        } else {
+          cellHtml = `
+            <button type="button" data-yr="${yr}"
+              class="w-full h-8 px-2.5 rounded-lg border border-dashed ${isPending ? 'border-amber-500 bg-amber-100 hl-pulse text-amber-900 font-extrabold' : 'border-slate-200 hover:border-slate-400 hover:bg-slate-50 text-slate-400'} flex items-center justify-between text-[11px] transition">
+              <span>${isPending ? `● ${yr}` : '+'}</span>
+            </button>
+          `;
+        }
+
+        const rowPad = primary && !isTopBotBoth(primary, yr, tlSortAsc) ? 'py-0' : 'py-0.5';
+        return `
+          <div class="grid grid-cols-12 items-center px-3 ${rowPad} ${isPending ? 'bg-amber-50/70' : ''}">
+            <button type="button" data-yr="${yr}" class="col-span-3 h-8 flex items-center gap-1 text-left">
+              <span class="text-xs sm:text-[13px] font-extrabold text-slate-900 tabular-nums">${yr}</span>
+              <span class="text-[10px] font-bold text-slate-500 whitespace-nowrap">(${d.ageLabel(age)})</span>
+            </button>
+            <div class="col-span-9">${cellHtml}</div>
+          </div>
+        `;
+      }).join('');
+
+      body.querySelectorAll('[data-yr]').forEach(el => {
+        el.addEventListener('click', () => {
+          const yr = parseInt(el.dataset.yr, 10);
+          const spanId = el.dataset.spanId;
+          // If clicking an existing bar while not mid-selection, open edit modal
+          if (spanId && pendingStartYear === null) {
+            const sp = getSpans(activeTopicId).find(s => s.id === spanId);
+            if (sp) { openSpanModal(sp.start, sp.end, sp); return; }
+          }
+          // Otherwise 2-tap range highlighter
+          if (pendingStartYear === null) {
+            pendingStartYear = yr;
+            renderStep3();
+          } else {
+            const s = Math.min(pendingStartYear, yr);
+            const e = Math.max(pendingStartYear, yr);
+            pendingStartYear = null;
+            renderStep3();
+            openSpanModal(s, e, null);
+          }
+        });
+      });
+
+      // Render saved spans list under the table
+      if (spans.length > 0) {
+        sumWrap.classList.remove('hidden');
+        const listEl = document.getElementById('topicSpanList');
+        listEl.innerHTML = spans.map(sp => {
+          const yrs = sp.end - sp.start + 1;
+          const rangeLabel = sp.start === sp.end ? `${sp.start}${d.yrSuffix}` : `${sp.start}~${sp.end}${d.yrSuffix} (${d.yearsCount(yrs)})`;
+          const txt = [sp.place ? `📍${sp.place}` : '', sp.note || ''].filter(Boolean).join(' · ');
+          return `
+            <button type="button" data-edit-span="${sp.id}"
+              style="background:${tp.soft};border-color:${tp.border};color:${tp.text};"
+              class="w-full px-3 py-2 rounded-xl border text-left text-xs flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <span class="font-extrabold">${rangeLabel}</span>
+                <span class="ml-1.5 font-medium">${escapeHtml(txt)}</span>
+              </div>
+              <span class="text-[10px] font-bold opacity-70 shrink-0">✎</span>
+            </button>
+          `;
+        }).join('');
+        listEl.querySelectorAll('[data-edit-span]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const sp = getSpans(activeTopicId).find(s => s.id === btn.dataset.editSpan);
+            if (sp) openSpanModal(sp.start, sp.end, sp);
+          });
+        });
+      } else {
+        sumWrap.classList.add('hidden');
+      }
+    }
+
+    function isTopBotBoth(primary, yr, asc) {
+      if (primary.start === primary.end) return true;
+      return yr === primary.start || yr === primary.end;
+    }
+
+    // =========================================================================
+    // 5. Span Editor Modal
+    // =========================================================================
+    function openSpanModal(startY, endY, existing) {
+      const d = I18N[lang];
+      const tp = getTopic(activeTopicId);
+      editingSpan = existing ? { topicId: activeTopicId, id: existing.id } : null;
+
+      const badge = document.getElementById('smTopicBadge');
+      badge.textContent = `${TOPICS.indexOf(tp) + 1}. ${d.topicShort[tp.id]}`;
+      badge.style.backgroundColor = tp.bg;
+      badge.style.color = tp.text;
+
+      document.getElementById('smTitle').textContent = existing ? d.smTitleEdit : d.smTitleNew;
+      document.getElementById('smStartYear').value = String(startY);
+      document.getElementById('smEndYear').value = String(endY);
+      document.getElementById('smPlace').value = existing ? (existing.place || '') : '';
+      document.getElementById('smNote').value = existing ? (existing.note || '') : '';
+      document.getElementById('btnDeleteSpan').classList.toggle('hidden', !existing);
+      document.getElementById('spanModal').classList.remove('hidden');
+      setTimeout(() => document.getElementById('smPlace').focus(), 100);
+    }
+
+    function closeSpanModal() {
+      document.getElementById('spanModal').classList.add('hidden');
+      editingSpan = null;
+    }
+
+    document.getElementById('btnCloseSpanModal').addEventListener('click', closeSpanModal);
+    document.getElementById('btnCancelSpan').addEventListener('click', closeSpanModal);
+    document.getElementById('btnSaveSpan').addEventListener('click', () => {
+      const d = I18N[lang];
+      const by = getBirthYear() || 1900;
+      let s = parseInt(document.getElementById('smStartYear').value.replace(/\D/g, ''), 10);
+      let e = parseInt(document.getElementById('smEndYear').value.replace(/\D/g, ''), 10);
+      if (isNaN(s)) s = by;
+      if (isNaN(e)) e = s;
+      if (s > e) { const tmp = s; s = e; e = tmp; }
+      s = Math.max(by, Math.min(CURRENT_YEAR, s));
+      e = Math.max(by, Math.min(CURRENT_YEAR, e));
+
+      const place = document.getElementById('smPlace').value.trim();
+      const note = document.getElementById('smNote').value.trim();
+      if (!place && !note) {
+        showToast(d.smNeedText);
+        return;
+      }
+
+      const arr = getSpans(activeTopicId);
+      if (editingSpan) {
+        const idx = arr.findIndex(item => item.id === editingSpan.id);
+        if (idx >= 0) arr[idx] = { id: editingSpan.id, start: s, end: e, place, note };
+      } else {
+        arr.push({ id: `sp_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`, start: s, end: e, place, note });
+      }
+      arr.sort((a, b) => a.start - b.start);
+      closeSpanModal();
+      saveDraft();
+      renderStep3();
+    });
+
+    document.getElementById('btnDeleteSpan').addEventListener('click', () => {
+      if (!editingSpan) return;
+      const arr = getSpans(editingSpan.topicId);
+      topicSpans[editingSpan.topicId] = arr.filter(item => item.id !== editingSpan.id);
+      closeSpanModal();
+      saveDraft();
+      renderStep3();
+    });
+
+    // =========================================================================
+    // 6. Summary Builder (Always Korean labels for counselor)
+    // =========================================================================
+    function buildSummary() {
+      const name = document.getElementById('fName').value.trim() || '(미입력)';
+      const phone = document.getElementById('fPhone').value.trim() || '(미입력)';
+      const gender = getRadioVal('gender');
+      const calType = getRadioVal('calType');
+      const y = document.getElementById('fYear').value.trim();
+      const m = document.getElementById('fMonth').value.trim();
+      const dd = document.getElementById('fDay').value.trim();
+      const hh = document.getElementById('fHour').value.trim();
+      const mm = document.getElementById('fMin').value.trim();
+      const timeAcc = getRadioVal('timeAcc');
+      const origin = document.getElementById('fOrigin').value.trim() || '(미입력)';
+      const grewUp = document.getElementById('fGrewUp').value.trim() || '(미입력)';
+      const cur = document.getElementById('fCurrent').value.trim() || '(미입력)';
+      const addr = document.getElementById('fAddress').value.trim() || '(미입력)';
+      const q1 = document.getElementById('fQ1').value.trim() || '(미입력)';
+      const q2 = document.getElementById('fQ2').value.trim();
+
+      const lines = [
+        `[S-TYPE 사전 상담지 | 작성언어: ${lang.toUpperCase()}]`,
+        `────────────────────────`,
+        `• 성명/호칭: ${name} (${gender})`,
+        `• 전화번호: ${phone}`,
+        `• 생년월일: ${y || '____'}-${m.padStart(2,'0')}-${dd.padStart(2,'0')} (${calType})`,
+        `• 출생시각: ${hh ? hh.padStart(2,'0') : '--'}:${mm ? mm.padStart(2,'0') : '--'} (${timeAcc})`,
+        `• 태어난 곳(출생지): ${origin}`,
+        `• 성장한 곳(주 성장지): ${grewUp}`,
+        `• 현재 사는 곳(현 거주지): ${cur}`,
+        `• 상세 주소: ${addr}`,
+        ``,
+        `[핵심 질문]`,
+        `Q1. ${q1}`
+      ];
+      if (q2) lines.push(`Q2. ${q2}`);
+
+      const opts = [
+        ['혼인/연애', document.getElementById('fMarital').value],
+        ['일 형태', document.getElementById('fWorkType').value],
+        ['직종/전공', document.getElementById('fJob').value.trim()],
+        ['이동반경/출장', document.getElementById('fRadius').value],
+        ['운전', document.getElementById('fDrive').value],
+        ['음주', document.getElementById('fDrink').value],
+        ['흡연', document.getElementById('fSmoke').value],
+        ['종교', document.getElementById('fRel').value],
+        ['신 존재 생각', document.getElementById('fGod').value],
+        ['가족/배우자', document.getElementById('fFamilyNote').value.trim()]
+      ].filter(([, v]) => v && v !== '미입력');
+
+      if (opts.length) {
+        lines.push('', '[현재 생활·환경]');
+        opts.forEach(([k, v]) => lines.push(`• ${k}: ${v}`));
+      }
+
+      const by = getBirthYear();
+      const recordedTopics = TOPICS.filter(tp => getSpans(tp.id).length > 0);
+      if (recordedTopics.length > 0) {
+        lines.push('', `[10개 주제별 형광펜 연도표: ${by || '?'}~${CURRENT_YEAR}]`);
+        recordedTopics.forEach(tp => {
+          lines.push(`[${tp.key}]`);
+          const sorted = [...getSpans(tp.id)].sort((a, b) => a.start - b.start);
+          sorted.forEach(sp => {
+            const yrs = sp.end - sp.start + 1;
+            const rangeStr = sp.start === sp.end ? `${sp.start}년` : `${sp.start}~${sp.end}년(${yrs}년)`;
+            const detail = [sp.place ? `지역:${sp.place}` : '', sp.note || ''].filter(Boolean).join(' | ');
+            lines.push(`• ${rangeStr}: ${detail}`);
+          });
+        });
+      }
+
+      lines.push('', `• 비밀 보장 동의: 완료 (${new Date().toISOString().slice(0, 10)})`);
+      return lines.join('\n');
+    }
+
+    function updateSummaryPreview() {
+      document.getElementById('summaryPreview').value = buildSummary();
+    }
+
+    async function performCopy(text) {
+      let ok = false;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        try { await navigator.clipboard.writeText(text); ok = true; } catch (e) { ok = false; }
+      }
+      if (!ok) {
+        const ta = document.getElementById('summaryPreview');
+        ta.value = text;
+        ta.focus();
+        ta.select();
+        ta.setSelectionRange(0, 99999);
+        try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      }
+      return ok;
+    }
+
+    // =========================================================================
+    // 7. Save / Load Local Draft
+    // =========================================================================
+    function saveDraft() {
+      try {
+        const data = {
+          lang,
+          fName: document.getElementById('fName').value,
+          fPhone: document.getElementById('fPhone').value,
+          gender: getRadioVal('gender'),
+          calType: getRadioVal('calType'),
+          fYear: document.getElementById('fYear').value,
+          fMonth: document.getElementById('fMonth').value,
+          fDay: document.getElementById('fDay').value,
+          fHour: document.getElementById('fHour').value,
+          fMin: document.getElementById('fMin').value,
+          timeAcc: getRadioVal('timeAcc'),
+          fOrigin: document.getElementById('fOrigin').value,
+          fGrewUp: document.getElementById('fGrewUp').value,
+          fCurrent: document.getElementById('fCurrent').value,
+          fAddress: document.getElementById('fAddress').value,
+          fQ1: document.getElementById('fQ1').value,
+          fQ2: document.getElementById('fQ2').value,
+          fMarital: document.getElementById('fMarital').value,
+          fWorkType: document.getElementById('fWorkType').value,
+          fJob: document.getElementById('fJob').value,
+          fRadius: document.getElementById('fRadius').value,
+          fDrive: document.getElementById('fDrive').value,
+          fDrink: document.getElementById('fDrink').value,
+          fSmoke: document.getElementById('fSmoke').value,
+          fRel: document.getElementById('fRel').value,
+          fGod: document.getElementById('fGod').value,
+          fFamilyNote: document.getElementById('fFamilyNote').value,
+          topicSpans
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      } catch (e) {}
+    }
+
+    function loadDraft() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('stype_client_intake_4lang_v2');
+        if (!raw) return;
+        const data = JSON.parse(raw);
+        if (data.lang && I18N[data.lang]) lang = data.lang;
+        ['fName','fPhone','fYear','fMonth','fDay','fHour','fMin','fOrigin','fGrewUp','fCurrent','fAddress','fQ1','fQ2',
+         'fMarital','fWorkType','fJob','fRadius','fDrive','fDrink','fSmoke','fRel','fGod','fFamilyNote'].forEach(id => {
+          if (data[id] !== undefined) document.getElementById(id).value = data[id];
+        });
+        ['gender','calType','timeAcc'].forEach(nm => {
+          if (data[nm]) {
+            const el = document.querySelector(`input[name="${nm}"][value="${data[nm]}"]`);
+            if (el) el.checked = true;
+          }
+        });
+        if (data.topicSpans && typeof data.topicSpans === 'object') {
+          topicSpans = data.topicSpans;
+        }
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // 8. Event Bindings
+    // =========================================================================
+    document.querySelectorAll('.lang-btn').forEach(btn => btn.addEventListener('click', () => applyLanguage(btn.dataset.lang)));
+    document.querySelectorAll('[data-step]').forEach(btn => btn.addEventListener('click', () => goStep(parseInt(btn.dataset.step, 10))));
+    document.getElementById('btnToStep2').addEventListener('click', () => goStep(2));
+    document.getElementById('btnBackTo1').addEventListener('click', () => goStep(1));
+    document.getElementById('btnToStep3').addEventListener('click', () => goStep(3));
+    document.getElementById('btnBackTo2').addEventListener('click', () => goStep(2));
+    document.getElementById('btnToStep4').addEventListener('click', () => goStep(4));
+    document.getElementById('btnBackTo3').addEventListener('click', () => goStep(3));
+    document.getElementById('btnJumpToStep1').addEventListener('click', () => { goStep(1); setTimeout(() => document.getElementById('fYear').focus(), 200); });
+
+    document.getElementById('btnTlSort').addEventListener('click', () => { tlSortAsc = !tlSortAsc; renderStep3(); });
+    document.getElementById('btnCancelPending').addEventListener('click', () => { pendingStartYear = null; renderStep3(); });
+
+    // Guide Modal (Read-only)
+    const openGuide = () => document.getElementById('guideModal').classList.remove('hidden');
+    const closeGuide = () => document.getElementById('guideModal').classList.add('hidden');
+    document.getElementById('btnOpenGuide').addEventListener('click', openGuide);
+    document.getElementById('btnGuideStep3').addEventListener('click', openGuide);
+    document.getElementById('btnCloseGuide').addEventListener('click', closeGuide);
+    document.getElementById('btnCloseGuideBottom').addEventListener('click', closeGuide);
+
+    // Numeric auto-advance for 0-9 keypad
+    const numChain = [['fYear', 4, 'fMonth'], ['fMonth', 2, 'fDay'], ['fDay', 2, 'fHour'], ['fHour', 2, 'fMin']];
+    numChain.forEach(([id, len, nextId]) => {
+      const el = document.getElementById(id);
+      el.addEventListener('input', () => {
+        el.value = el.value.replace(/\D/g, '').slice(0, len);
+        if (el.value.length === len && nextId) document.getElementById(nextId).focus();
+        saveDraft();
+      });
+    });
+    document.getElementById('fMin').addEventListener('input', (e) => {
+      e.target.value = e.target.value.replace(/\D/g, '').slice(0, 2);
+      saveDraft();
+    });
+
+    document.querySelectorAll('input, textarea, select').forEach(el => {
+      if (['fYear','fMonth','fDay','fHour','fMin','smStartYear','smEndYear','smPlace','smNote'].includes(el.id)) return;
+      el.addEventListener('input', saveDraft);
+      el.addEventListener('change', saveDraft);
+    });
+
+    document.getElementById('btnCopySummary').addEventListener('click', async () => {
+      const d = I18N[lang];
+      const name = document.getElementById('fName').value.trim();
+      const y = document.getElementById('fYear').value.trim();
+      const q1 = document.getElementById('fQ1').value.trim();
+      if (!name || !y || !q1) { showToast(d.needNameDateQ); goStep(1); return; }
+      if (!document.getElementById('fAgree').checked) { showToast(d.needAgree); return; }
+      const txt = buildSummary();
+      document.getElementById('summaryPreview').value = txt;
+      const ok = await performCopy(txt);
+      const fb = document.getElementById('copyFeedback');
+      fb.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-800', 'bg-amber-50', 'text-amber-800');
+      if (ok) { fb.classList.add('bg-emerald-50', 'text-emerald-800'); fb.textContent = d.copyOk; showToast(d.copyOk); }
+      else { fb.classList.add('bg-amber-50', 'text-amber-800'); fb.textContent = d.copyFail; }
+    });
+
+    document.getElementById('btnShareNative').addEventListener('click', async () => {
+      const d = I18N[lang];
+      if (!document.getElementById('fAgree').checked) { showToast(d.needAgree); return; }
+      const txt = buildSummary();
+      if (navigator.share) { try { await navigator.share({ title: d.title, text: txt }); } catch (e) {} }
+      else { const ok = await performCopy(txt); showToast(ok ? d.copyOk : d.copyFail); }
+    });
+
+    // Reset Modal
+    document.getElementById('btnReset').addEventListener('click', () => document.getElementById('resetModal').classList.remove('hidden'));
+    document.getElementById('btnCancelReset').addEventListener('click', () => document.getElementById('resetModal').classList.add('hidden'));
+    document.getElementById('btnConfirmReset').addEventListener('click', () => {
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      document.querySelectorAll('input[type="text"], textarea').forEach(el => el.value = '');
+      document.querySelectorAll('select').forEach(el => el.selectedIndex = 0);
+      document.getElementById('fAgree').checked = false;
+      document.querySelector('input[name="gender"][value="여성"]').checked = true;
+      document.querySelector('input[name="calType"][value="양력"]').checked = true;
+      document.querySelector('input[name="timeAcc"][value="정확함"]').checked = true;
+      topicSpans = {};
+      pendingStartYear = null;
+      renderStep3();
+      updateSummaryPreview();
+      document.getElementById('resetModal').classList.add('hidden');
+      document.getElementById('copyFeedback').classList.add('hidden');
+      goStep(1);
+    });
+
+    // Init
+    loadDraft();
+    applyLanguage(lang);
+    goStep(1);
+  </script>
+</body>
+</html>
